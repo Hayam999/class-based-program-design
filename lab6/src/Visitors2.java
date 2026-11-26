@@ -13,6 +13,12 @@ interface IFunc2<A1, A2, R> {
     R apply(A1 arg1, A2 arg2);
 }
 
+interface IPred<T> {
+  boolean apply(T t);
+}
+
+
+
 interface JSONVisitor<T> extends IFunc<JSON, T> , IFunc2<JSON, T, T>{
   T visitJsBlank(JSONBlank js);
   T visitJsNumber(JSONNumber js);
@@ -28,7 +34,7 @@ interface IList<T> {
   // element type
   <U> IList<U> map(IFunc<T, U> f);
   <R> R foldr(IFunc2<T, R, R> func, R base);
-
+  <U> U findSolutionOrElse(IFunc<T, U> convert, IPred<U> pred, U backup);
 }
  
 
@@ -48,6 +54,9 @@ class MtList<T> implements IList<T> {
     return base;
   }
 
+  public <U> U findSolutionOrElse(IFunc<T, U> convert, IPred<U> pred, U backup) {
+    return backup;
+  }
 }
  
 // non-empty generic list
@@ -67,6 +76,14 @@ class ConsList<T> implements IList<T> {
   public <R> R foldr(IFunc2<T, R, R> func, R base) {
     return func.apply(this.first, this.rest.foldr(func, base));
   }
+
+  public <U> U findSolutionOrElse(IFunc<T, U> convert, IPred<U> pred, U backup) {
+    if (pred.apply(convert.apply(this.first))) {
+      return convert.apply(this.first);
+    } else {
+      return this.rest.findSolutionOrElse(convert, pred, backup);
+    }
+  }
 }
 
 // no value
@@ -74,6 +91,8 @@ class JSONBlank implements JSON {
   public <T> T accept(JSONVisitor<T> visitor) {
     return visitor.visitJsBlank(this);
   }
+
+
 }
  
 // a number
@@ -173,6 +192,39 @@ class  JSONToNumber implements JSONVisitor<Integer> {
   }
 }
 
+class JSONFind implements JSONVisitor<JSON> {
+  String key;
+
+  JSONFind(String key) {
+    this.key = key;
+  }
+
+
+  public JSON apply(JSON js) {
+    return js.accept(this);
+  }
+  public JSON apply(JSON js, Integer acc) {
+    return js.accept(this) ;
+  }
+  public JSON visitJsBlank(JSONBlank js) {
+    return new JSONBlank();
+  }
+  public JSON visitJsNumber(JSONNumber js) {
+    return new JSONBlank();
+  }
+  public JSON visitJsBool(JSONBool js) {
+    return new JSONBlank();
+  }
+  public JSON visitJsString(JSONString js) {
+    return new JSONBlank();
+  }
+  public JSON visitJSONList(JSONList js) {
+      return new JSONBlank();
+  }
+  public JSON visitJSONObject(JSONObject js) {
+
+  }
+}
  
 // generic pairs
 class Pair<X, Y> {
@@ -184,6 +236,8 @@ class Pair<X, Y> {
     this.y = y;
   }
 }
+
+
 
 class ExamplesJSONS {
     IList<JSON> jsons = new ConsList<JSON>(new JSONNumber(5),

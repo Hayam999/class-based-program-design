@@ -34,4 +34,5 @@ The schedule is organized into weekly units. Each unit contains the lectures, la
 | ---- | -------------- | ------------------ | ------------: | ----------: |
 | 1    | **Videos 2–3** | **Assignment 1–2** |       30, Sep |     25, Sep |
 | 2    | **Videos 4–5** | **Assignment 2–3** |        2, Oct |      2, Oct |
-| 3    | **Videos 6–7** | **Assignment 4–5** |        9, Oct |             |
+| 3    | **Videos 6–7** | **Assignment 4–5** |        9, Oct |     24, Nov |
+| 3    | **Videos 8–9** | **Assignment 6–7** |        1, Dec |             |
