@@ -1,22 +1,6 @@
 import java.util.*;
 import tester.*;
 
-// class Leaf<T> extends ABST<T> {
-    
-// }
-
-// class Node<T> extends ABST<T> {
-//     T data;
-//     ABST<T> left;
-//     ABST<T> right;
-    
-//     Node(T data, ABST<T> left, ABST<T> right) {
-//         this.data = data;
-//         this.left = left;
-//         this.right = right;
-//     }
-// }
-
 abstract class ABST<T> {
    Comparator<T> order;
 
@@ -24,6 +8,27 @@ abstract class ABST<T> {
     this.order = order;
    }
 }
+
+class Leaf<T> extends ABST<T> {
+
+    Leaf(Comparator<T> order) {
+        super(order);
+    }
+}
+
+class Node<T> extends ABST<T> {
+    T data;
+    ABST<T> left;
+    ABST<T> right;
+    
+    Node(Comparator<T> order, T data, ABST<T> left, ABST<T> right) {
+        super(order);
+        this.data = data;
+        this.left = left;
+        this.right = right;
+    }
+}
+
 
 class Book {
     String title;
@@ -72,6 +77,19 @@ class ExamplesGenerics {
             t.checkExpect(titleComp.compare(b1, b2), -31) && 
             t.checkExpect(authorComp.compare(b3, b1), -4);
         }
+
+        /**
+         *                 Karma "b1"
+         *          /                      \
+         *  Gena Ortiga "b3"             Nesrin "b2"
+         */
+        ABST<Book> authorCompLeaf = new Leaf<Book>(authorComp);
+        ABST<Book> righTree = new Node<Book>(authorComp, b2, authorCompLeaf, authorCompLeaf);
+        ABST<Book> lefTree = new Node<Book>(authorComp, b3, authorCompLeaf, authorCompLeaf);
+        ABST<Book> middleTree = new Node<Book>(authorComp, b1, authorCompLeaf, authorCompLeaf);
+
+
+
     
     public static void main(String[] args) {
         
