@@ -9,6 +9,7 @@ interface IABST<T> {
     IABST<T> getRight();
     IABST<T> getRightHelper(T leftMostItem);
     boolean sameTree(IABST<T> givenTree);
+    boolean sameData(IABST<T> givenTree);
     T getData();
     IABST<T> getRightField();
     IABST<T> getLeftField();
@@ -63,6 +64,10 @@ class Leaf<T> extends ABST<T> {
         else {
             return false;
         }
+    }
+
+    public boolean sameData(IABST<T> givenTree) {
+        return true;
     }
 
     public T getData() {
@@ -162,6 +167,15 @@ class Node<T> extends ABST<T> {
         if (this.order.compare(this.data, givenTree.getData()) == 0) {
             return this.right.sameTree(givenTree.getRightField()) && 
             this.left.sameTree(givenTree.getLeftField());
+        }
+        else {
+            return false;
+        }
+    }
+
+    public boolean sameData(IABST<T> givenTree) {
+        if (givenTree.present(this.data)) {
+            return this.left.sameData(givenTree) && this.right.sameData(givenTree);
         }
         else {
             return false;
