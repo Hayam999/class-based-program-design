@@ -1,12 +1,24 @@
 import java.util.*;
 import tester.*;
 
-abstract class ABST<T> {
+interface IABST<T> {
+    IABST<T> insert(T t);
+    boolean present(T t);
+    T leftMost();
+    boolean youLeaf();
+    IABST<T> getRight();
+    IABST<T> getRightHelper(T leftMostItem);
+  
+}
+
+abstract class ABST<T> implements IABST<T>{
    Comparator<T> order;
+   
 
    ABST (Comparator<T> order) {
     this.order = order;
    }
+
 }
 
 class Leaf<T> extends ABST<T> {
@@ -14,18 +26,101 @@ class Leaf<T> extends ABST<T> {
     Leaf(Comparator<T> order) {
         super(order);
     }
+
+   
+    public  IABST<T> insert(T t) {
+        return new Node<T>(this.order, t, this, this);
+    }
+
+    public boolean present(T t) {
+        return false;
+    }
+    
+    public T leftMost() {
+        throw new RuntimeException("No leftmost item of an empty tree");
+    }
+
+    public boolean youLeaf() {
+        return true;
+    }
+
+    public IABST<T> getRight() {
+        throw new RuntimeException("No right of an empty tree");
+    }
+
+    public IABST<T> getRightHelper(T leftMostItem) {
+        return new Leaf<T>(this.order);
+    }
 }
 
 class Node<T> extends ABST<T> {
     T data;
-    ABST<T> left;
-    ABST<T> right;
+    IABST<T> left;
+    IABST<T> right;
     
-    Node(Comparator<T> order, T data, ABST<T> left, ABST<T> right) {
+    Node(Comparator<T> order, T data, IABST<T> left, IABST<T> right) {
         super(order);
         this.data = data;
         this.left = left;
         this.right = right;
+    }
+
+  
+
+    public IABST<T> insert(T t) {
+        int diff = this.order.compare(t, this.data);
+
+        if (diff < 0) {
+            return  new Node<T>(this.order, this.data, this.left.insert(t), this.right);
+        }
+        else if (diff > 0) {
+            return new Node<T>(this.order, this.data, this.left, this.right.insert(t));
+        } else {
+            return new Node<T>(this.order, this.data, this.left,
+                 new Node<T>(this.order, t, new Leaf<T>(this.order), this.right));
+        }
+    }
+
+    public boolean present(T t) {
+        if (this.order.compare(this.data, t) == 0) {
+            return true;
+        }
+        else {
+            return this.left.present(t) || this.right.present(t);
+        }
+    }
+
+    public T leftMost() {
+        if (this.left.youLeaf()) {
+            return this.left.leftMost(); 
+        }
+        else return this.data;
+    }
+
+    public boolean youLeaf() {
+        return false;
+    }
+
+    public IABST<T> getRight() {
+        T leftMostItem = this.leftMost();
+        if (this.left.youLeaf() && this.right.youLeaf()) {
+            return new Leaf<T>(this.order);
+        } else {
+            return new Node<T>(this.order, this.data, this.left.getRightHelper(leftMostItem), this.right);
+        }
+    }
+    
+    public IABST<T> getRightHelper(T leftMost) {
+        if (this.order.compare(this.data, leftMost) != 0) {
+            return new Node<T>(this.order, this.data, this.left.getRightHelper(leftMost), this.right);
+        }
+        // assuming that leftmost is the smallest item in the tree, 
+        // and identical values are always going to the right
+        else if (this.order.compare(this.data, leftMost) == 0 && !(this.right.youLeaf())) {
+            return new Node<T>(this.order, this.data, new Leaf<T>(this.order), this.right.getRightHelper(leftMost));
+        } else {
+            return new Leaf<T>(this.order);
+        }
     }
 }
 
@@ -83,13 +178,35 @@ class ExamplesGenerics {
          *          /                      \
          *  Gena Ortiga "b3"             Nesrin "b2"
          */
-        ABST<Book> authorCompLeaf = new Leaf<Book>(authorComp);
-        ABST<Book> righTree = new Node<Book>(authorComp, b2, authorCompLeaf, authorCompLeaf);
-        ABST<Book> lefTree = new Node<Book>(authorComp, b3, authorCompLeaf, authorCompLeaf);
-        ABST<Book> middleTree = new Node<Book>(authorComp, b1, authorCompLeaf, authorCompLeaf);
+        IABST<Book> authorCompLeaf = new Leaf<Book>(authorComp);
+        IABST<Book> righTree = new Node<Book>(authorComp, b2, authorCompLeaf, authorCompLeaf);
+        IABST<Book> lefTree = new Node<Book>(authorComp, b3, authorCompLeaf, authorCompLeaf);
+        IABST<Book> middleTree = new Node<Book>(authorComp, b1, lefTree, righTree);
 
+        Book b4 = new Book("Night of the dreems", "Ahmed", 90);
+        IABST<Book> newLeft = new Node<Book>(authorComp, b3, 
+            new Node<Book>(authorComp, b4, authorCompLeaf, authorCompLeaf), authorCompLeaf);
+        IABST<Book> ahmedInserted = new Node<Book>(authorComp, b1, newLeft, righTree);
+        
+        /*
+                                      karma "b1"
+                                /                     \
+                        Gena Ortiga "b3"           Nesrin "b2"
+                      /
+                  Ahmed "b4"
+         */
 
+    
+        boolean testInsert(Tester t) {
+          return  t.checkExpect(middleTree.insert(b4), ahmedInserted); 
+        }
 
+        boolean testPresent(Tester t) {
+            return t.checkExpect(middleTree.present(b4), false) &&
+                   t.checkExpect(ahmedInserted.present(b4), true) &&
+                   t.checkExpect(ahmedInserted.present(b3), true) &&
+                   t.checkExpect(ahmedInserted.present(b2), true);
+        }
     
     public static void main(String[] args) {
         
