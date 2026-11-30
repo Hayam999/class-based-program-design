@@ -8,6 +8,10 @@ interface IABST<T> {
     boolean youLeaf();
     IABST<T> getRight();
     IABST<T> getRightHelper(T leftMostItem);
+    boolean sameTree(IABST<T> givenTree);
+    T getData();
+    IABST<T> getRightField();
+    IABST<T> getLeftField();
   
 }
 
@@ -51,6 +55,27 @@ class Leaf<T> extends ABST<T> {
     public IABST<T> getRightHelper(T leftMostItem) {
         return new Leaf<T>(this.order);
     }
+
+    public boolean sameTree(IABST<T> givenTree) {
+        if (givenTree.youLeaf()) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
+
+    public T getData() {
+        throw new RuntimeException("No data of an empty tree");
+    }
+
+    public IABST<T> getRightField() {
+        throw new RuntimeException("No right of an empty tree");
+    }
+
+    public IABST<T> getLeftField() {
+        throw new RuntimeException("No left of an empty tree");
+    }
 }
 
 class Node<T> extends ABST<T> {
@@ -65,8 +90,18 @@ class Node<T> extends ABST<T> {
         this.right = right;
     }
 
+    public T getData() {
+        return this.data;
+    }
   
 
+    public IABST<T> getRightField() {
+        return this.right;
+    }
+
+    public IABST<T> getLeftField() {
+        return this.left;
+    }
     public IABST<T> insert(T t) {
         int diff = this.order.compare(t, this.data);
 
@@ -120,6 +155,16 @@ class Node<T> extends ABST<T> {
             return new Node<T>(this.order, this.data, new Leaf<T>(this.order), this.right.getRightHelper(leftMost));
         } else {
             return new Leaf<T>(this.order);
+        }
+    }
+
+    public boolean sameTree(IABST<T> givenTree) {
+        if (this.order.compare(this.data, givenTree.getData()) == 0) {
+            return this.right.sameTree(givenTree.getRightField()) && 
+            this.left.sameTree(givenTree.getLeftField());
+        }
+        else {
+            return false;
         }
     }
 }
