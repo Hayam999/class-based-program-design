@@ -9,4 +9,18 @@ class ConsLoBuddy implements ILoBuddy {
         this.rest = rest;
     }
 
+    public boolean present(Person that) {
+
+        return this.first.same(that) || this.rest.present(that);
+
+    }
+
+    public int countCommonBuddies(int acc, Person that) {
+        if (that.hasDirectBuddy(this.first)) {
+            return this.rest.countCommonBuddies(acc + 1, that);
+        } else {
+            return this.rest.countCommonBuddies(acc, that);
+        }
+    }
+
 }
