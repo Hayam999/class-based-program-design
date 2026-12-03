@@ -19,7 +19,8 @@ The schedule is organized into weekly units. Each unit contains the lectures, la
 | 3    | **Lectures 7–9**   | **Lab 3**      | **Assignment 3** |       31, Aug |     11, Sep |
 | 4    | **Lectures 10–12** | **Lab 4**      | **Assignment 4** |       25, Sep |     23, Sep |
 | 5    | **Lectures 13–14** | **Lab 5**      | **Assignment 5** |       07, Oct |     05, Nov |
-| 6    | **Lectures 15–16** | **Lab 6**      | **Assignment 6** |       08, Nov |     22, Nov |
+| 6    | **Lectures 15–16** | **Lab 6**      | **Assignment 6** |       08, Nov |     01, Dec |
+| 6    | **Lectures 17–19** | **Lab 7**      | **Assignment 7** |       15, Dec |             |
 
 ## Course Completion
 
