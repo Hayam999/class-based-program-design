@@ -69,6 +69,11 @@ public class ExamplesBuddies {
         t.checkExpect(this.fay.hasExtendedBuddy(ann), false);
     }
 
+    void testPartyCount(Tester t) {
+        initBuddies();
+        t.checkExpect(this.ann.partyCount(), 6);
+    }
+
     public static void main(String[] args) {
         // ============================================================
         // DEBUG MODE: use this when you want to set a breakpoint and

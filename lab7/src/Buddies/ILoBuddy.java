@@ -6,4 +6,8 @@ interface ILoBuddy {
     int countCommonBuddies(int acc, Person that);
 
     boolean hasExtendedBuddy(Person that);
+
+    int partyCount(int acc);
+
+    int countDirectBuddies();
 }

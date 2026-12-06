@@ -32,4 +32,12 @@ class ConsLoBuddy implements ILoBuddy {
             return this.rest.hasExtendedBuddy(that);
         }
     }
+
+    public int partyCount(int acc) {
+        return this.rest.partyCount(this.first.countDirectBuddies() + 1);
+    }
+
+    public int countDirectBuddies() {
+        return 1 + this.rest.countDirectBuddies();
+    }
 }

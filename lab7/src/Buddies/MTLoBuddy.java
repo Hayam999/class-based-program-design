@@ -16,4 +16,12 @@ class MTLoBuddy implements ILoBuddy {
         return false;
     }
 
+    public int partyCount(int acc) {
+        return acc;
+    }
+
+    public int countDirectBuddies() {
+        return 0;
+    }
+
 }
