@@ -34,7 +34,7 @@ class Person {
     // will the given person be invited to a party
     // organized by this person?
     boolean hasExtendedBuddy(Person that) {
-        return true;
+        return this.buddies.hasExtendedBuddy(that);
     }
 
     // EFFECT:

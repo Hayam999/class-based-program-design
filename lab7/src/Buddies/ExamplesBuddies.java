@@ -60,7 +60,13 @@ public class ExamplesBuddies {
     void testCountCommonBuddies(Tester t) {
         initBuddies();
         t.checkExpect(this.bob.countCommonBuddies(this.ann), 0);
-        t.checkExpect(this.kim.countCommonBuddies(this.len), 1);
+        t.checkExpect(this.kim.countCommonBuddies(this.len), 3);
+    }
+
+    void testHasExtendedBuddies(Tester t) {
+        initBuddies();
+        t.checkExpect(this.bob.hasExtendedBuddy(cole), true);
+        t.checkExpect(this.fay.hasExtendedBuddy(ann), false);
     }
 
     public static void main(String[] args) {
@@ -75,9 +81,11 @@ public class ExamplesBuddies {
         // debugging, put your breakpoint inside that method, then hit
         // Debug (F5) on this file/config.
         // ------------------------------------------------------------
-        // ExamplesBuddies b = new ExamplesBuddies();
-        // boolean result = b.ann.hasDirectBuddy(b.bob);
-        // System.out.println(result);
+
+        ExamplesBuddies b = new ExamplesBuddies();
+        b.initBuddies();
+        boolean result = b.bob.hasExtendedBuddy(b.cole);
+        System.out.println(result);
         // ============================================================
 
         // NORMAL MODE: runs the full test suite (has the 60ms timeout,

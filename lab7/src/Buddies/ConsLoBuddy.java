@@ -23,4 +23,13 @@ class ConsLoBuddy implements ILoBuddy {
         }
     }
 
+    public boolean hasExtendedBuddy(Person that) {
+        if (this.first.same(that)) {
+            return true;
+        } else if (this.first.hasDirectBuddy(that)) {
+            return true;
+        } else {
+            return this.rest.hasExtendedBuddy(that);
+        }
+    }
 }
