@@ -5,7 +5,7 @@ interface IArith {
 }
 
 interface IArithVisitor<R> {
-    R apply();
+    R apply(IArith obj);
 
     // is it right to make the visit return the type R
     R visitConst(Const c);
@@ -15,12 +15,49 @@ interface IArithVisitor<R> {
     R visitBinaryFormula(BinaryFormula bif);
 }
 
-class Function<T, R> {
-
+interface Function<R, A> {
+    R apply(A arg);
 }
 
-class BiFunction<T, A1, A2> {
+interface BiFunction<R, A1, A2> {
+    R apply(A1 arg1, A2 arg2);
+}
 
+class Plus implements BiFunction<Double, Double, Double> {
+
+    public Double apply(Double arg1, Double arg2) {
+        return arg1 + arg2;
+    }
+}
+
+class Minus implements BiFunction<Double, Double, Double> {
+    public Double apply(Double arg1, Double arg2) {
+        return arg1 - arg2;
+    }
+}
+
+class Mul implements BiFunction<Double, Double, Double> {
+    public Double apply(Double arg1, Double arg2) {
+        return arg1 * arg2;
+    }
+}
+
+class Div implements BiFunction<Double, Double, Double> {
+    public Double apply(Double arg1, Double arg2) {
+        return arg1 / arg2;
+    }
+}
+
+class Neg implements Function<Double, Double> {
+    public Double apply(Double arg) {
+        return arg * -1;
+    }
+}
+
+class Sqr implements Function<Double, Double> {
+    public Double apply(Double arg) {
+        return arg * arg;
+    }
 }
 
 class Const implements IArith {
@@ -71,21 +108,21 @@ class BinaryFormula implements IArith {
     }
 }
 
-class EvalVisitor implements IArithVisitor<IArith> {
-    public IArith apply(IArith obj) {
-        obj.accept(this)
+class EvalVisitor implements IArithVisitor<Double> {
+    public Double apply(IArith obj) {
+        return obj.accept(this);
     }
 
-    Double visitConst(Const c) {
+    public Double visitConst(Const c) {
         return c.num;
     }
 
-    Double visitUnaryFormula(UnaryFormula uf) {
-        return uf
+    public Double visitUnaryFormula(UnaryFormula uf) {
+        return uf.func.apply(this.apply(uf.child));
     }
 
-    Double visitBinaryFormula(BinaryFormula bif) {
-        return bi.func()
+    public Double visitBinaryFormula(BinaryFormula bif) {
+        return bif.func.apply(this.apply(bif.left), this.apply(bif.right));
     }
 }
 
