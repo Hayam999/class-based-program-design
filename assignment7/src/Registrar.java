@@ -138,6 +138,7 @@ class ExamplesRegistrar {
             new ConsList<Student>(radwa, new MtList<Student>()));
 
     Student reham = new Student("Reham", 0);
+    Student omar = new Student("Omar", 93);
 
     Course testEnrolling() {
         this.radwa.enroll(this.marketing);
@@ -154,9 +155,10 @@ class ExamplesRegistrar {
     }
 
     void testClassMates(Tester t) {
-        Enroll(this.reham, Enroll(this.radwa, this.marketing));
-
+        radwa.enroll(marketing);
+        reham.enroll(marketing);
         t.checkExpect(this.radwa.classmates(this.reham), true);
+        t.checkExpect(this.omar.classmates(this.reham), false);
     }
 
     public static void main(String[] args) {
@@ -171,17 +173,17 @@ class ExamplesRegistrar {
         // debugging, put your breakpoint inside that method, then hit
         // Debug (F5) on this file/config.
         // ------------------------------------------------------------
-        ExamplesRegistrar reg = new ExamplesRegistrar();
+        // ExamplesRegistrar reg = new ExamplesRegistrar();
 
-        Course result = reg.Enroll(reg.reham, reg.Enroll(reg.radwa, reg.marketing));
+        // Course result = reg.Enroll(reg.reham, reg.Enroll(reg.radwa, reg.marketing));
 
-        reg.radwa.classmates(reg.reham);
+        // reg.radwa.classmates(reg.reham);
 
-        System.out.println(result.students);
+        // System.out.println(result.students);
         // ============================================================
 
         // NORMAL MODE: runs the full test suite (has the 60ms timeout,
         // fine for a plain run, awkward if you're paused at a breakpoint)
-        // Tester.runReport(new ExamplesRegistrar(), false, false);
+        Tester.runReport(new ExamplesRegistrar(), false, false);
     }
 }
