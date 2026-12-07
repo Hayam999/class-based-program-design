@@ -146,6 +146,44 @@ class PrintVistor implements IArithVisitor<String> {
     }
 }
 
+class DoublerVisitor implements IArithVisitor<IArith> {
+    public IArith apply(IArith obj) {
+        return obj.accept(this);
+    }
+
+    public IArith visitConst(Const c) {
+        return new Const(c.num * 2);
+    }
+
+    public IArith visitUnaryFormula(UnaryFormula uf) {
+        return new UnaryFormula(uf.func, null, this.apply(uf.child));
+    }
+
+    public IArith visitBinaryFormula(BinaryFormula bif) {
+        return new BinaryFormula(bif.func, bif.name, this.apply(bif.left), this.apply(bif.right));
+    }
+}
+
+class NoNegativeResults implements IArithVisitor<Boolean> {
+    EvalVisitor Eval = new EvalVisitor();
+
+    public Boolean apply(IArith obj) {
+        return obj.accept(this);
+    }
+
+    public Boolean visitConst(Const c) {
+        return (Eval.apply(c) < 0);
+    }
+
+    public Boolean visitUnaryFormula(UnaryFormula uf) {
+        return (Eval.apply(uf) < 0);
+    }
+
+    public Boolean visitBinaryFormula(BinaryFormula bif) {
+        return (Eval.apply(bif) < 0);
+    }
+}
+
 class ExamplesVisitors {
 
     boolean testMethod(Tester t) {
