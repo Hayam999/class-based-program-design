@@ -172,15 +172,15 @@ class NoNegativeResults implements IArithVisitor<Boolean> {
     }
 
     public Boolean visitConst(Const c) {
-        return (Eval.apply(c) < 0);
+        return (Eval.apply(c) > 0);
     }
 
     public Boolean visitUnaryFormula(UnaryFormula uf) {
-        return (Eval.apply(uf) < 0);
+        return (Eval.apply(uf) > 0);
     }
 
     public Boolean visitBinaryFormula(BinaryFormula bif) {
-        return (Eval.apply(bif) < 0);
+        return (Eval.apply(bif) > 0);
     }
 }
 
