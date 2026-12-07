@@ -126,6 +126,26 @@ class EvalVisitor implements IArithVisitor<Double> {
     }
 }
 
+class PrintVistor implements IArithVisitor<String> {
+
+    public String apply(IArith obj) {
+        return obj.accept(this);
+    }
+
+    public String visitConst(Const c) {
+        return Double.toString(c.num);
+    }
+
+    public String visitUnaryFormula(UnaryFormula uf) {
+        return " (" + uf.name + " " + this.apply(uf.child) + ") ";
+    }
+
+    public String visitBinaryFormula(BinaryFormula bif) {
+        return "(" + bif.name + " " + this.apply(bif.left) + " " + this.apply(bif.right) + " )";
+
+    }
+}
+
 class ExamplesVisitors {
 
     boolean testMethod(Tester t) {
