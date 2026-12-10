@@ -1,23 +1,33 @@
 
 // Represents a non-empty List of Accounts...
-public class ConsLoA implements ILoA{
+public class ConsLoA implements ILoA {
 
     Account first;
     ILoA rest;
 
-    public ConsLoA(Account first, ILoA rest){
+    public ConsLoA(Account first, ILoA rest) {
         this.first = first;
         this.rest = rest;
     }
-    
-    /* Template
-     *  Fields:
-     *    ... this.first ...         --- Account
-     *    ... this.rest ...          --- ILoA
+
+    public int deposit(int funds, int accNum) {
+        if (this.first.accountNum == accNum) {
+            return this.first.deposit(funds);
+
+        } else {
+            return this.rest.deposit(funds, accNum);
+        }
+    }
+
+    /*
+     * Template
+     * Fields:
+     * ... this.first ... --- Account
+     * ... this.rest ... --- ILoA
      *
-     *  Methods:
+     * Methods:
      *
-     *  Methods for Fields:
+     * Methods for Fields:
      *
      */
 }

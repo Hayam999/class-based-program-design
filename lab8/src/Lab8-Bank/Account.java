@@ -20,4 +20,8 @@ public abstract class Account {
     // Return the new balance
 
     abstract int deposit(int funds);
+
+    // EFFECT: Add a new account to this Bank
+
+void add(Account acct){ ... }
 }

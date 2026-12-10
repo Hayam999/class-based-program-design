@@ -59,9 +59,9 @@ public class Examples {
     // Test the deposit method(s)
     public void testDeposit(Tester t) {
         reset();
-        t.checkExpect(check1.withdraw(25), 75);
-        t.checkExpect(check1, new Checking(1, 75, "First Checking Account", 20));
-        reset();
+        t.checkExpect(check1.deposit(25), 125);
+        t.checkExpect(check1, new Checking(1, 125, "First Checking Account", 20));
+
     }
 
     public void testWithdraw(Tester t) {
