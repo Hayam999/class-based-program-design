@@ -24,4 +24,11 @@ public class Bank {
     int withdraw(int funds, int accNum) {
         return this.accounts.withdraw(funds, accNum);
     }
+
+    // EFFECT: Remove the given account from this Bank
+    // i know that i should define removeAccountHelper(int accNum, ILoA prevRest);
+    void removeAccount(int acctNum) {
+        this.accounts.removeAccount(acctNum);
+    }
+
 }

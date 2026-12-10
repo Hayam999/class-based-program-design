@@ -6,4 +6,8 @@ public interface ILoA {
 
     int withdraw(int funds, int accNum);
 
+    void removeAccount(int accNum);
+
+    void removeAccountHelper(int accNum, AListBank prev);
+
 }

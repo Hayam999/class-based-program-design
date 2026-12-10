@@ -1,13 +1,21 @@
 
 // Represents a non-empty List of Accounts...
-public class ConsLoA implements ILoA {
 
-    Account first;
+abstract class AListBank implements ILoA {
     ILoA rest;
+
+    AListBank(ILoA rest) {
+        this.rest = rest;
+    }
+
+}
+
+public class ConsLoA extends AListBank {
+    Account first;
 
     public ConsLoA(Account first, ILoA rest) {
         this.first = first;
-        this.rest = rest;
+        super(rest);
     }
 
     public int deposit(int funds, int accNum) {
@@ -25,6 +33,22 @@ public class ConsLoA implements ILoA {
         } else {
             return this.rest.withdraw(funds, accNum);
         }
+
+    }
+
+    public void removeAccount(int accNum) {
+        this.rest.removeAccountHelper(accNum, this);
+    }
+
+    public void removeAccountHelper(int accNum, AListBank prev) {
+        if (this.first.accountNum == accNum) {
+            prev.rest = this.rest;
+        }
+
+        else {
+            this.rest.removeAccountHelper(accNum, this);
+        }
+
     }
 
     /*

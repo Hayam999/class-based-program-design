@@ -21,7 +21,4 @@ public abstract class Account {
 
     abstract int deposit(int funds);
 
-    // EFFECT: Add a new account to this Bank
-
-void add(Account acct){ ... }
 }
