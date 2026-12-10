@@ -17,4 +17,9 @@ public class Checking extends Account {
             throw new RuntimeException("The withdrawal transaction exceeds the permitted limit");
         }
     }
+
+    public int deposit(int funds) {
+        this.balance = this.balance + funds;
+        return this.balance;
+    }
 }

@@ -3,6 +3,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "Examples",
+      "request": "launch",
+      "mainClass": "Examples",
+      "projectName": "class-based-program-design_d0599225"
+    },
+    {
+      "type": "java",
       "name": "ExamplesRegistrar",
       "request": "launch",
       "mainClass": "ExamplesRegistrar",

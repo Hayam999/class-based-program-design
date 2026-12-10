@@ -15,4 +15,9 @@ public abstract class Account {
     // EFFECT: Withdraw the given amount
     // Return the new balance
     abstract int withdraw(int amount);
+
+    // EFFECT: Deposit the given funds into this account
+    // Return the new balance
+
+    abstract int deposit(int funds);
 }

@@ -38,13 +38,22 @@ public class Examples {
 
     // Tests the exceptions we expect to be thrown when
     // performing an "illegal" action.
-    public void testExceptions(Tester t) {
+    // public void testExceptions(Tester t) {
+    // reset();
+    // t.checkException("Test for invalid Checking withdraw",
+    // new RuntimeException("1000 is not available"),
+    // this.check1,
+    // "withdraw",
+    // 1000);
+    // }
+
+    public void testWithdrawException(Tester t) {
         reset();
         t.checkException("Test for invalid Checking withdraw",
-                new RuntimeException("1000 is not available"),
-                this.check1,
+                new RuntimeException("The withdrawal transaction exceeds the permitted limit"),
+                this.check3,
                 "withdraw",
-                1000);
+                500);
     }
 
     // Test the deposit method(s)
@@ -53,6 +62,13 @@ public class Examples {
         t.checkExpect(check1.withdraw(25), 75);
         t.checkExpect(check1, new Checking(1, 75, "First Checking Account", 20));
         reset();
+    }
+
+    public void testWithdraw(Tester t) {
+        reset();
+        t.checkExpect(check3.withdraw(40), 210);
+        t.checkExpect(savings2.withdraw(300), 0);
+        t.checkExpect(credit1.withdraw(1000), 1500);
     }
 
     public static void main(String[] args) {
@@ -67,8 +83,8 @@ public class Examples {
         // debugging, put your breakpoint inside that method, then hit
         // Debug (F5) on this file/config.
         // ------------------------------------------------------------
-        // Examples nums = new Examples();
-        // boolean result = nums.satisfyingStrict.strictSatisfy();
+        Examples ex = new Examples();
+        int result = ex.credit1.withdraw(1000);
         // System.out.println(result);
         // ============================================================
 

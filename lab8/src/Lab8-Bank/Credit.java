@@ -12,11 +12,17 @@ public class Credit extends Account {
     }
 
     public int withdraw(int amount) {
-        if (this.balance + amount > this.creditLine) {
+        int result = this.balance + amount;
+        if (result < this.creditLine) {
             this.balance = this.balance + amount;
             return this.balance;
         } else {
             throw new RuntimeException("The withdrawal transaction exceeds the permitted limit");
         }
+    }
+
+    public int deposit(int funds) {
+        this.balance = this.balance - funds;
+        return this.balance;
     }
 }
