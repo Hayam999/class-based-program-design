@@ -19,6 +19,14 @@ public class ConsLoA implements ILoA {
         }
     }
 
+    public int withdraw(int funds, int accNum) {
+        if (this.first.accountNum == accNum) {
+            return this.first.withdraw(funds);
+        } else {
+            return this.rest.withdraw(funds, accNum);
+        }
+    }
+
     /*
      * Template
      * Fields:

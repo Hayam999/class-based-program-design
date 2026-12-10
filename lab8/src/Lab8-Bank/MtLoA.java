@@ -6,6 +6,10 @@ public class MtLoA implements ILoA {
     }
 
     public int deposit(int funds, int accNum) {
-        throw new RuntimeException("Can't deposite funds to an empty list of accounts");
+        throw new RuntimeException("No such account");
+    }
+
+    public int withdraw(int funds, int accNum) {
+        throw new RuntimeException("No such account");
     }
 }

@@ -16,4 +16,12 @@ public class Bank {
     void add(Account acct) {
         this.accounts = new ConsLoA(acct, this.accounts);
     }
+
+    int deposit(int funds, int accNum) {
+        return this.accounts.deposit(funds, accNum);
+    }
+
+    int withdraw(int funds, int accNum) {
+        return this.accounts.withdraw(funds, accNum);
+    }
 }
