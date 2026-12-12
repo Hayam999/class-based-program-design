@@ -1,3 +1,5 @@
+import tester.*;
+
 class Deque<T> {
     ANode<T> header;
 
@@ -7,6 +9,11 @@ class Deque<T> {
 
     Deque(Sentinal<T> sen) {
         this.header = sen;
+    }
+
+    // counts the number of nodes in a list Deque,
+    int size() {
+        return this.header.size();
     }
 }
 
@@ -26,6 +33,27 @@ abstract class ANode<T> {
     public void updatePrev(ANode<T> newPrev) {
         this.prev = newPrev;
     }
+
+    public abstract int size();
+
+    public abstract int sizeHelper(int acc);
+}
+
+class Sentinal<T> extends ANode<T> {
+
+    Sentinal() {
+        super(null, null);
+        this.updateNext(this);
+        this.updatePrev(this);
+    }
+
+    public int size() {
+        return this.next.sizeHelper(0);
+    }
+
+    public int sizeHelper(int acc) {
+        return acc;
+    }
 }
 
 class Node<T> extends ANode<T> {
@@ -36,7 +64,7 @@ class Node<T> extends ANode<T> {
         super(null, null);
     }
 
-    Node(ANode<T> next, ANode<T> prev, T data) {
+    Node(T data, ANode<T> next, ANode<T> prev) {
         this.data = data;
         super(next, prev);
 
@@ -48,11 +76,56 @@ class Node<T> extends ANode<T> {
         }
     }
 
+    public int size() {
+        return 1;
+    }
+
+    public int sizeHelper(int acc) {
+        return this.next.sizeHelper(acc + 1);
+    }
+
 }
 
-class Sentinal<T> extends ANode<T> {
+class ExamplesDeque {
+    Deque<String> deque1;
 
-    Sentinal() {
-        super(new Sentinal<T>(), new Sentinal<T>());
+    void initData() {
+        Sentinal<String> sentinal = new Sentinal<String>();
+
+        ANode<String> node1 = new Node<String>("abc", sentinal, sentinal);
+        ANode<String> node2 = new Node<String>("bcd", sentinal, node1);
+        ANode<String> node3 = new Node<String>("cde", sentinal, node2);
+        ANode<String> node4 = new Node<String>("def", sentinal, node3);
+
+        this.deque1 = new Deque<String>(sentinal);
+
+    }
+
+    void testMethod(Tester t) {
+        initData();
+
+        t.checkExpect(this.deque1.size(), 4);
+    }
+
+    public static void main(String[] args) {
+        // ============================================================
+        // DEBUG MODE: use this when you want to set a breakpoint and
+        // step through a specific method. Tester.runReport is NOT used
+        // here, so there's no 60ms watchdog timeout to fight with the
+        // debugger -- you can pause for as long as you want.
+        //
+        // To use it: comment out the "NORMAL MODE" line below, uncomment
+        // this block, edit the method call to whatever you're currently
+        // debugging, put your breakpoint inside that method, then hit
+        // Debug (F5) on this file/config.
+        // ------------------------------------------------------------
+        // ExamplesDeque ex = new ExamplesDeque();
+        // ex.initData();
+        // System.out.println(result);
+        // ============================================================
+
+        // NORMAL MODE: runs the full test suite (has the 60ms timeout,
+        // fine for a plain run, awkward if you're paused at a breakpoint)
+        Tester.runReport(new ExamplesDeque(), false, false);
     }
 }

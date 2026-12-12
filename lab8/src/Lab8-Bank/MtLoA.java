@@ -20,4 +20,8 @@ public class MtLoA implements ILoA {
     public void removeAccountHelper(int accNum, ILoA prev) {
         throw new RuntimeException("No such account");
     }
+
+    public void removeAccountHelper(int accNum, AListBank prev) {
+        throw new RuntimeException("No such account");
+    }
 }

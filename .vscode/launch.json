@@ -3,6 +3,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "ExamplesDeque",
+      "request": "launch",
+      "mainClass": "ExamplesDeque",
+      "projectName": "class-based-program-design_d0599225"
+    },
+    {
+      "type": "java",
       "name": "Examples",
       "request": "launch",
       "mainClass": "Examples",
