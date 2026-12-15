@@ -50,17 +50,22 @@ class PermutationCode {
 
     // produce an encoded String from the given String
     String encode(String source) {
-        String newStr = "";
-        for (int i = 0; i < source.length(); i++) {
-            newStr += (this.code.get(this.alphabet.indexOf(source.charAt(i))));
-
-        }
-        return newStr;
+        return this.reverse(this.alphabet, this.code, source);
     }
 
     // produce a decoded String from the given String
     String decode(String code) {
-        return ""; // you should complete this method
+        return this.reverse(this.code, this.alphabet, code);
+    }
+
+    String reverse(ArrayList<Character> from, ArrayList<Character> to, String source) {
+
+        String newStr = "";
+        for (int i = 0; i < source.length(); i++) {
+            newStr += (to.get(from.indexOf(source.charAt(i))));
+
+        }
+        return newStr;
     }
 }
 
@@ -78,6 +83,8 @@ class ExamplesCode {
 
     void testSemiCode(Tester t) {
         t.checkExpect(semiCode.encode("hello"), "hello");
+        t.checkExpect(fixedCode.encode("abcd"), "aunf");
+        t.checkExpect(fixedCode.decode("pqdw"), "zyxw");
     }
 
     public static void main(String[] args) {
@@ -93,7 +100,7 @@ class ExamplesCode {
         // Debug (F5) on this file/config.
         // ------------------------------------------------------------
         ExamplesCode ex = new ExamplesCode();
-        String result = ex.semiCode.encode("hello");
+        String result = ex.fixedCode.encode("abcd");
         System.out.println("");
         // ============================================================
 
