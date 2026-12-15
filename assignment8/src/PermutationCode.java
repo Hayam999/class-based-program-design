@@ -1,4 +1,5 @@
 import java.util.*;
+import tester.*;
 
 /**
  * A class that defines a new permutation code, as well as methods for encoding
@@ -45,24 +46,16 @@ class PermutationCode {
         }
         return codeArr;
 
-        /**
-         * - iterate over the alphabet
-         * - for each letter in the alphabet
-         * - generate a random number between alphbet length and 0 or 1 accordingly
-         * - if the position of this cell in the code array is empty
-         * - add the value of this letter in the randomly chosen number.
-         * - else
-         * - generate another number
-         * - stay in this loop until you find an empty cell to add your letter
-         * 
-         * ^^ what if ? ^^ the random number have been repeated?
-         * 
-         */
     }
 
     // produce an encoded String from the given String
     String encode(String source) {
-        return ""; // you should complete this method
+        String newStr = "";
+        for (int i = 0; i < source.length(); i++) {
+            newStr += (this.code.get(this.alphabet.indexOf(source.charAt(i))));
+
+        }
+        return newStr;
     }
 
     // produce a decoded String from the given String
@@ -73,6 +66,19 @@ class PermutationCode {
 
 class ExamplesCode {
     PermutationCode code = new PermutationCode();
+
+    PermutationCode semiCode = new PermutationCode(new ArrayList<Character>(Arrays.asList(
+            'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j',
+            'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's',
+            't', 'u', 'v', 'w', 'x', 'y', 'z')));
+    PermutationCode fixedCode = new PermutationCode(
+            new ArrayList<Character>(Arrays.asList('a', 'u', 'n', 'f', 't', 'c', 'r',
+                    'h', 'j', 'z', 'g', 's', 'k', 'm', 'v', 'i', 'o', 'l', 'y',
+                    'x', 'b', 'e', 'w', 'd', 'q', 'p')));
+
+    void testSemiCode(Tester t) {
+        t.checkExpect(semiCode.encode("hello"), "hello");
+    }
 
     public static void main(String[] args) {
         // ============================================================
@@ -87,12 +93,12 @@ class ExamplesCode {
         // Debug (F5) on this file/config.
         // ------------------------------------------------------------
         ExamplesCode ex = new ExamplesCode();
-        PermutationCode result = ex.code;
-        System.out.println(result.code + "\nCode Size:" + result.getCodeSize());
+        String result = ex.semiCode.encode("hello");
+        System.out.println("");
         // ============================================================
 
         // NORMAL MODE: runs the full test suite (has the 60ms timeout,
         // fine for a plain run, awkward if you're paused at a breakpoint)
-        // Tester.runReport(new Examples(), false, false);
+        Tester.runReport(new ExamplesCode(), false, false);
     }
 }
