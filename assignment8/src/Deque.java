@@ -1,5 +1,9 @@
 import tester.*;
 
+interface IPredicate<T> {
+    boolean apply(T t);
+}
+
 class Deque<T> {
     ANode<T> header;
 
@@ -14,6 +18,30 @@ class Deque<T> {
     // counts the number of nodes in a list Deque,
     int size() {
         return this.header.size();
+    }
+
+    void addAtHead(T frontData) {
+        this.header.addAtHead(frontData);
+    }
+
+    T getHead() {
+        return this.header.getHead();
+    }
+
+    void addAtTail(T tailData) {
+        this.header.addAtTail(tailData);
+    }
+
+    void removeFromHead() {
+        this.header.removeFromHead();
+    }
+
+    void removeFromTail() {
+        this.header.removeFromTail();
+    }
+
+    ANode<T> find(IPredicate<T> pred) {
+        return this.header.find(pred);
     }
 }
 
@@ -37,6 +65,24 @@ abstract class ANode<T> {
     public abstract int size();
 
     public abstract int sizeHelper(int acc);
+
+    public abstract void addAtHead(T frontData);
+
+    public abstract T getHead();
+
+    public abstract void addAtTail(T tailData);
+
+    public abstract void removeFromHead();
+
+    public abstract ANode<T> getNext();
+
+    public abstract void removeFromTail();
+
+    public abstract ANode<T> getPrev();
+
+    public abstract ANode<T> find(IPredicate<T> pred);
+
+    public abstract ANode<T> findHelper(IPredicate<T> pred);
 }
 
 class Sentinal<T> extends ANode<T> {
@@ -53,6 +99,42 @@ class Sentinal<T> extends ANode<T> {
 
     public int sizeHelper(int acc) {
         return acc;
+    }
+
+    public void addAtHead(T frontData) {
+        this.next.addAtHead(frontData);
+    }
+
+    public T getHead() {
+        return this.next.getHead();
+    }
+
+    public void addAtTail(T tailData) {
+        this.prev.addAtTail(tailData);
+    }
+
+    public void removeFromHead() {
+        this.next = this.next.getNext();
+    }
+
+    public ANode<T> getNext() {
+        return this.next;
+    }
+
+    public void removeFromTail() {
+        this.prev = prev.getPrev();
+    }
+
+    public ANode<T> getPrev() {
+        return this.prev;
+    }
+
+    public ANode<T> find(IPredicate<T> pred) {
+        return this.next.findHelper(pred);
+    }
+
+    public ANode<T> findHelper(IPredicate<T> pred) {
+        return this;
     }
 }
 
@@ -84,6 +166,49 @@ class Node<T> extends ANode<T> {
         return this.next.sizeHelper(acc + 1);
     }
 
+    public void addAtHead(T frontData) {
+        this.data = frontData;
+    }
+
+    public T getHead() {
+        return this.data;
+    }
+
+    public void addAtTail(T tailData) {
+        this.data = tailData;
+    }
+
+    public ANode<T> getNext() {
+        return this.next;
+    }
+
+    public void removeFromHead() {
+        return;
+    }
+
+    public ANode<T> getPrev() {
+        return this.prev;
+    }
+
+    public void removeFromTail() {
+        return;
+    }
+
+    public ANode<T> find(IPredicate<T> pred) {
+        if (pred.apply(this.data)) {
+            return this;
+        } else {
+            return this.findHelper(pred);
+        }
+    }
+
+    public ANode<T> findHelper(IPredicat<T> pred) {
+        if (pred.apply(this.data)) {
+            return this;
+        } else {
+            return this.next.findHelper(pred);
+        }
+    }
 }
 
 class ExamplesDeque {
@@ -101,10 +226,15 @@ class ExamplesDeque {
 
     }
 
-    void testMethod(Tester t) {
-        initData();
+    String addAtHead() {
+        this.deque1.addAtHead("new Head");
+        return this.deque1.getHead();
+    }
 
+    void testDeque(Tester t) {
+        initData();
         t.checkExpect(this.deque1.size(), 4);
+        t.checkExpect(this.addAtHead(), "new Head");
     }
 
     public static void main(String[] args) {
