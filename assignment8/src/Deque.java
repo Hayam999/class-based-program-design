@@ -20,28 +20,32 @@ class Deque<T> {
         return this.header.size();
     }
 
-    void addAtHead(T frontData) {
-        this.header.addAtHead(frontData);
-    }
-
     T getHead() {
         return this.header.getHead();
     }
 
+    void addAtHead(T frontData) {
+        this.header.addAt(true, frontData);
+    }
+
     void addAtTail(T tailData) {
-        this.header.addAtTail(tailData);
+        this.header.addAt(false, tailData);
     }
 
     void removeFromHead() {
-        this.header.removeFromHead();
+        this.header.removeFrom(true);
     }
 
     void removeFromTail() {
-        this.header.removeFromTail();
+        this.header.removeFrom(false);
     }
 
     ANode<T> find(IPredicate<T> pred) {
         return this.header.find(pred);
+    }
+
+    void removeNode(ANode<T> n) {
+        this.header.removeNode(n);
     }
 }
 
@@ -66,23 +70,27 @@ abstract class ANode<T> {
 
     public abstract int sizeHelper(int acc);
 
-    public abstract void addAtHead(T frontData);
-
     public abstract T getHead();
 
-    public abstract void addAtTail(T tailData);
-
-    public abstract void removeFromHead();
+    public abstract void removeFrom(boolean head);
 
     public abstract ANode<T> getNext();
-
-    public abstract void removeFromTail();
 
     public abstract ANode<T> getPrev();
 
     public abstract ANode<T> find(IPredicate<T> pred);
 
     public abstract ANode<T> findHelper(IPredicate<T> pred);
+
+    public abstract void removeNode(ANode<T> n);
+
+    public abstract void removeNodeHelper(ANode<T> n);
+
+    // add an element at the head or tail according to head param
+    public abstract void addAt(boolean head, T data);
+
+    public abstract boolean sameNode(ANode<T> node);
+
 }
 
 class Sentinal<T> extends ANode<T> {
@@ -101,28 +109,30 @@ class Sentinal<T> extends ANode<T> {
         return acc;
     }
 
-    public void addAtHead(T frontData) {
-        this.next.addAtHead(frontData);
-    }
-
     public T getHead() {
         return this.next.getHead();
     }
 
-    public void addAtTail(T tailData) {
-        this.prev.addAtTail(tailData);
+    public void addAt(boolean head, T data) {
+        if (head) {
+            Node<T> newNode = new Node<T>(data, this.next, this);
+            this.updateNext(newNode);
+        } else {
+            Node<T> newNode = new Node<T>(data, this, this.prev);
+            this.updatePrev(newNode);
+        }
     }
 
-    public void removeFromHead() {
-        this.next = this.next.getNext();
+    public void removeFrom(boolean head) {
+        if (head) {
+            this.next = this.next.getNext();
+        } else {
+            this.prev = this.prev.getPrev();
+        }
     }
 
     public ANode<T> getNext() {
         return this.next;
-    }
-
-    public void removeFromTail() {
-        this.prev = prev.getPrev();
     }
 
     public ANode<T> getPrev() {
@@ -136,6 +146,19 @@ class Sentinal<T> extends ANode<T> {
     public ANode<T> findHelper(IPredicate<T> pred) {
         return this;
     }
+
+    public void removeNode(ANode<T> n) {
+        this.next.removeNodeHelper(n);
+    }
+
+    public void removeNodeHelper(ANode<T> n) {
+        return;
+    }
+
+    public boolean sameNode(ANode<T> node) {
+        return true;
+    }
+
 }
 
 class Node<T> extends ANode<T> {
@@ -166,16 +189,8 @@ class Node<T> extends ANode<T> {
         return this.next.sizeHelper(acc + 1);
     }
 
-    public void addAtHead(T frontData) {
-        this.data = frontData;
-    }
-
     public T getHead() {
         return this.data;
-    }
-
-    public void addAtTail(T tailData) {
-        this.data = tailData;
     }
 
     public ANode<T> getNext() {
@@ -202,12 +217,38 @@ class Node<T> extends ANode<T> {
         }
     }
 
-    public ANode<T> findHelper(IPredicat<T> pred) {
+    public ANode<T> findHelper(IPredicate<T> pred) {
         if (pred.apply(this.data)) {
             return this;
         } else {
             return this.next.findHelper(pred);
         }
+    }
+
+    public void removeNodeHelper(ANode<T> n) {
+        if (this.sameNode(n)) {
+            this.prev.updateNext(this.next);
+            this.next.updatePrev(this.prev);
+        } else {
+            this.next.removeNodeHelper(n);
+        }
+
+    }
+
+    public boolean sameNode(ANode<T> n) {
+        return true;
+    }
+
+    public void addAt(boolean Head, T t) {
+        return;
+    }
+
+    public void removeFrom(boolean Head) {
+        return;
+    }
+
+    public void removeNode(ANode<T> n) {
+        return;
     }
 }
 
