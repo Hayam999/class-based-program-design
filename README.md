@@ -12,16 +12,17 @@ This is my personal study schedule for **Fundamentals II: Introduction to Class-
 
 The schedule is organized into weekly units. Each unit contains the lectures, lab/class activity, and assignment that should be completed before moving to the next unit.
 
-| Week | Lectures           | Lab / Activity | Assignment       | Expected Time | Actual Time |
-| ---- | ------------------ | -------------- | ---------------- | ------------: | ----------: |
-| 1    | **Lectures 1–3**   | **Lab 1**      | **Assignment 1** |       23, Aug |     23, Aug |
-| 2    | **Lectures 4–6**   | **Lab 2**      | **Assignment 2** |       27, Aug |     28, Aug |
-| 3    | **Lectures 7–9**   | **Lab 3**      | **Assignment 3** |       31, Aug |     11, Sep |
-| 4    | **Lectures 10–12** | **Lab 4**      | **Assignment 4** |       25, Sep |     23, Sep |
-| 5    | **Lectures 13–14** | **Lab 5**      | **Assignment 5** |       07, Oct |     05, Nov |
-| 6    | **Lectures 15–16** | **Lab 6**      | **Assignment 6** |       08, Nov |     01, Dec |
-| 7    | **Lectures 17–19** | **Lab 7**      | **Assignment 7** |       15, Dec |     08, Dec |
-| 8    | **Lectures 20–22** | **Lab 8**      | **Assignment 8** |       15, Dec |             |
+| Week | Lectures           | Lab / Activity | Assignment              | Expected Time | Actual Time |
+| ---- | ------------------ | -------------- | ----------------------- | ------------: | ----------: |
+| 1    | **Lectures 1–3**   | **Lab 1**      | **Assignment 1**        |       23, Aug |     23, Aug |
+| 2    | **Lectures 4–6**   | **Lab 2**      | **Assignment 2**        |       27, Aug |     28, Aug |
+| 3    | **Lectures 7–9**   | **Lab 3**      | **Assignment 3**        |       31, Aug |     11, Sep |
+| 4    | **Lectures 10–12** | **Lab 4**      | **Assignment 4**        |       25, Sep |     23, Sep |
+| 5    | **Lectures 13–14** | **Lab 5**      | **Assignment 5**        |       07, Oct |     05, Nov |
+| 6    | **Lectures 15–16** | **Lab 6**      | **Assignment 6**        |       08, Nov |     01, Dec |
+| 7    | **Lectures 17–19** | **Lab 7**      | **Assignment 7**        |       15, Dec |     08, Dec |
+| 8    | **Lectures 20–22** | **Lab 8**      | **Assignment 8**        |       15, Dec |     15, Dec |
+| 9    | **Lectures 23–25** | **Lab 9**      | **Assignment 9 Part 1** |       22, Dec |             |
 
 ## Course Completion
 

@@ -5,14 +5,20 @@ import javalib.worldimages.*;
 import java.awt.Color;
 
 interface Predicate<T> {
-    T apply();
+    Boolean apply(T t);
 }
 
 // produce a new ArrayList<T> containing all the items of the given list that
 // pass the predicate;
 class Utils {
     <T> ArrayList<T> filter(ArrayList<T> arr, Predicate<T> pred) {
-        // TODO define filter()
+        ArrayList<T> newArray = new ArrayList<T>();
+        for (T item : arr) {
+            if (pred.apply(item)) {
+                newArray.add(item);
+            }
+        }
+        return newArray;
     }
 
     <T> void removeExcept(ArrayList<T> arr, Predicate<T> pred) {
