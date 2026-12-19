@@ -27,6 +27,21 @@ class Utils {
         return newArray;
     }
 
+    // I learnt from defining this method that in order to change
+    // the actual value of an object passed as a parameter
+    // you shouldn't just assign the parameters value to the new desired value
+    // cause the parameter is only a copy of the address where the actual object
+    // lives
+    // and assigning it to a new value doesn't change the value of the actual object
+    // it's only creating a completely new object and make the parameter refers to
+    // it
+    // so to change the data of the given object you have to reach it's properties
+    // and
+    // change it's value.
+    // and that happens with arrays by calling the array methods. like set() and
+    // remove()
+    // or by getting the class property like book.title =
+    // those are the ways to actually change the objects value;
     <T> void removeExcept(ArrayList<T> arr, Predicate<T> pred) {
         ArrayList<T> newArray = this.filter(arr, pred);
         int oldArrSize = arr.size();
@@ -45,31 +60,47 @@ class Utils {
 
 }
 
-// // Represents an individual tile
-// class Tile {
-// // The number on the tile. Use 0 to represent the hole
-// int value;
+// Represents an individual tile
+class Tile {
+    // The number on the tile. Use 0 to represent the hole
+    int value;
 
-// // Draws this tile onto the background at the specified logical coordinates
-// WorldImage drawAt(int col, int row, WorldImage background) {
-// }
-// }
+    Tile(int value) {
+        this.value = value;
+    }
 
-// class FifteenGame extends World {
-// // represents the rows of tiles
-// ArrayList<ArrayList<Tile>> tiles;
+    // Draws this tile onto the background at the specified logical coordinates
+    WorldImage drawAt(int col, int row, WorldImage background) {
+    }
+}
 
-// // draws the game
-// public WorldScene makeScene() {
-// }
+class FifteenGame extends World {
+    // represents the rows of tiles
+    ArrayList<ArrayList<Tile>> tiles;
 
-// // handles keystrokes
-// public void onKeyEvent(String k) {
-// // needs to handle up, down, left, right to move the hole
-// // extra: handle "u" to undo moves
+    FifteenGame() {
+        int i = 0;
+        for (int col = 0; col < 4; col++) {
+            ArrayList<Tile> row = new ArrayList<Tile>();
+            for (int j = 0; j < 4; j++) {
+                row.add(new Tile(i));
+                i++;
+            }
+            this.tiles.add(row);
+        }
+    }
 
-// }
-// }
+    // draws the game
+    public WorldScene makeScene() {
+    }
+
+    // handles keystrokes
+    public void onKeyEvent(String k) {
+        // needs to handle up, down, left, right to move the hole
+        // extra: handle "u" to undo moves
+
+    }
+}
 
 class ExampleFifteenGame {
     ArrayList<Integer> arr1;
@@ -91,10 +122,10 @@ class ExampleFifteenGame {
         t.checkExpect(this.arr1.size(), 2);
     }
 
-    // void testGame(Tester t) {SSSSSS
-    // FifteenGame g = new FifteenGame();
-    // g.bigBang(120, 120);
-    // }
+    void testGame(Tester t) {
+        FifteenGame g = new FifteenGame();
+        g.bigBang(120, 120);
+    }
 
     public static void main(String[] args) {
 
@@ -110,11 +141,7 @@ class ExampleFifteenGame {
         // Debug (F5) on this file/config.
         // ------------------------------------------------------------
         ExampleFifteenGame ex = new ExampleFifteenGame();
-        ex.initData();
-        ArrayList<Integer> result = ex.arr1;
-        System.out.println(result);
-        ex.utils.removeExcept(ex.arr1, new isEven());
-        System.out.println(ex.arr1);
+
         // ============================================================
 
         // NORMAL MODE: runs the full test suite (has the 60ms timeout,
