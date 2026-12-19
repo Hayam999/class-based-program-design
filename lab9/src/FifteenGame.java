@@ -77,12 +77,16 @@ class Tile {
 class FifteenGame extends World {
     // represents the rows of tiles
     ArrayList<ArrayList<Tile>> tiles;
+    int COL = 4;
+    int ROW = 4;
+    int WIDTH = 500;
+    int HEIGHT = 500;
 
     FifteenGame() {
         int i = 0;
-        for (int col = 0; col < 4; col++) {
+        for (int c = 0; c < COL; c++) {
             ArrayList<Tile> row = new ArrayList<Tile>();
-            for (int j = 0; j < 4; j++) {
+            for (int r = 0; r < ROW; r++) {
                 row.add(new Tile(i));
                 i++;
             }
@@ -92,6 +96,35 @@ class FifteenGame extends World {
 
     // draws the game
     public WorldScene makeScene() {
+        // TODO find the right way to get the value of the tile form the
+        // 2 dimentions list in java
+        // TODO convert tileNum to a string correctly
+        ArrayList<WorldImage> verticalImgs = new ArrayList<WorldImage>();
+        for (int c = 0; c < COL; c++) {
+            ArrayList<WorldImage> besImgs = new ArrayList<WorldImage>();
+            for (int r = 0; r < ROW; r++) {
+                WorldImage tile = this.drawTileSquare();
+                int tileNum = this.tiles.get(c).get(r);
+                WorldImage tileValue = new TextImage(tileNum.toString(), 40, Color.GREEN);
+                WorldImage finImg = new OverlayImage(tile, tileValue);
+                besImgs.add(finImg);
+            }
+
+            // i dangoursely hard code besImgs indexes hoping that COL and ROW = 4
+
+            verticalImgs.add(new BesideImage(besImgs.get(0), besImgs.get(1), besImgs.get(2), besImgs.get(3)));
+        }
+        WorldImage finImg = new AboveImage(verticalImgs.get(0), verticalImgs.get(1),
+                verticalImgs.get(2), verticalImgs.get(3));
+
+        int center = WIDTH / 2;
+
+        new WorldScene(WIDTH, HEIGHT).placeImageXY(finImg, 0, 0);
+    }
+
+    private WorldImage drawTileSquare() {
+        return new RectangleImage(40, 40, OutlineMode.OUTLINE, Color.BLACK);
+
     }
 
     // handles keystrokes
