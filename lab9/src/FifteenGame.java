@@ -64,6 +64,9 @@ class Utils {
 class Tile {
     // The number on the tile. Use 0 to represent the hole
     int value;
+    int TILE_WIDTH = 1500 / 4;
+    int TILE_HEIGHT = 1500 / 4;
+    int FONT_SIZE = 22;
 
     Tile(int value) {
         this.value = value;
@@ -71,6 +74,20 @@ class Tile {
 
     // Draws this tile onto the background at the specified logical coordinates
     WorldImage drawAt(int col, int row, WorldImage background) {
+        WorldImage finImg = this.drawTileSquare(this.value);
+
+        // TODO change the pinhole of finImg to be 0,0 so that overlaying it on top of
+        // the image would be correct;
+        return new VisiblePinholeImage(
+                new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, background, col, row, finImg))
+                .movePinhole(-1 * TILE_WIDTH, -1 * TILE_HEIGHT);
+
+    }
+
+    private WorldImage drawTileSquare(int value) {
+        return new OverlayImage(new TextImage(Integer.toString(value), FONT_SIZE, Color.GREEN),
+                new RectangleImage(TILE_WIDTH, TILE_HEIGHT, OutlineMode.OUTLINE, Color.BLACK));
+
     }
 }
 
@@ -79,10 +96,11 @@ class FifteenGame extends World {
     ArrayList<ArrayList<Tile>> tiles;
     int COL = 4;
     int ROW = 4;
-    int WIDTH = 500;
-    int HEIGHT = 500;
+    int WIDTH = 1500 / 4;
+    int HEIGHT = 1500 / 4;
 
     FifteenGame() {
+        this.tiles = new ArrayList<ArrayList<Tile>>();
         int i = 0;
         for (int c = 0; c < COL; c++) {
             ArrayList<Tile> row = new ArrayList<Tile>();
@@ -96,35 +114,33 @@ class FifteenGame extends World {
 
     // draws the game
     public WorldScene makeScene() {
-        // TODO find the right way to get the value of the tile form the
-        // 2 dimentions list in java
-        // TODO convert tileNum to a string correctly
-        ArrayList<WorldImage> verticalImgs = new ArrayList<WorldImage>();
-        for (int c = 0; c < COL; c++) {
-            ArrayList<WorldImage> besImgs = new ArrayList<WorldImage>();
-            for (int r = 0; r < ROW; r++) {
-                WorldImage tile = this.drawTileSquare();
-                int tileNum = this.tiles.get(c).get(r);
-                WorldImage tileValue = new TextImage(tileNum.toString(), 40, Color.GREEN);
-                WorldImage finImg = new OverlayImage(tile, tileValue);
-                besImgs.add(finImg);
+
+        WorldImage background = new RectangleImage(WIDTH, HEIGHT, OutlineMode.OUTLINE, Color.BLACK);
+        int xFraction = WIDTH / COL;
+        int yFraction = HEIGHT / ROW;
+        Random rand = new Random();
+        ArrayList<Integer> randColArr = new ArrayList<Integer>();
+        ArrayList<Integer> randRowArr = new ArrayList<Integer>();
+
+        for (int r = 0; r < ROW; r++) {
+            Integer randRow = rand.nextInt(4);
+            while (randRowArr.contains(randRow)) {
+                randRow = rand.nextInt(4);
             }
-
-            // i dangoursely hard code besImgs indexes hoping that COL and ROW = 4
-
-            verticalImgs.add(new BesideImage(besImgs.get(0), besImgs.get(1), besImgs.get(2), besImgs.get(3)));
+            randRowArr.add(randRow);
+            Integer randCol = rand.nextInt(4);
+            while (randColArr.contains(randCol)) {
+                randCol = rand.nextInt(4);
+            }
+            randColArr.add(randCol);
+            for (int c = 0; c < COL; c++) {
+                background = this.tiles.get(randRow).get(randCol).drawAt(c * xFraction, r * yFraction, background);
+            }
         }
-        WorldImage finImg = new AboveImage(verticalImgs.get(0), verticalImgs.get(1),
-                verticalImgs.get(2), verticalImgs.get(3));
 
-        int center = WIDTH / 2;
-
-        new WorldScene(WIDTH, HEIGHT).placeImageXY(finImg, 0, 0);
-    }
-
-    private WorldImage drawTileSquare() {
-        return new RectangleImage(40, 40, OutlineMode.OUTLINE, Color.BLACK);
-
+        WorldScene scene = this.getEmptyScene();
+        scene.placeImageXY(background, 0, 0);
+        return scene;
     }
 
     // handles keystrokes
@@ -157,7 +173,7 @@ class ExampleFifteenGame {
 
     void testGame(Tester t) {
         FifteenGame g = new FifteenGame();
-        g.bigBang(120, 120);
+        g.bigBang(1500, 1500);
     }
 
     public static void main(String[] args) {
@@ -174,11 +190,12 @@ class ExampleFifteenGame {
         // Debug (F5) on this file/config.
         // ------------------------------------------------------------
         ExampleFifteenGame ex = new ExampleFifteenGame();
+        ex.testGame(new Tester());
 
         // ============================================================
 
         // NORMAL MODE: runs the full test suite (has the 60ms timeout,
         // fine for a plain run, awkward if you're paused at a breakpoint)
-        Tester.runReport(new ExampleFifteenGame(), false, false);
+        // Tester.runReport(new ExampleFifteenGame(), false, false);
     }
 }
