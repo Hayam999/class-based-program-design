@@ -4,33 +4,77 @@ import javalib.impworld.*;
 import javalib.worldimages.*;
 import java.awt.Color;
 
+class Tile {
+    // The number on the tile. Use 0 to represent the hole
+    int value;
+    int TILE_WIDTH = 1500 / 4;
+    int TILE_HEIGHT = 1500 / 4;
+    int FONT_SIZE = 22;
+
+    Tile(int value) {
+        this.value = value;
+    }
+
+    // Draws this tile onto the background at the specified logical coordinates
+    WorldImage drawAt(int col, int row, WorldImage background) {
+        WorldImage finImg = this.drawTileSquare(this.value);
+
+        return new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, col, row, background);
+
+    }
+
+    private WorldImage drawTileSquare(int value) {
+        return new OverlayImage(new TextImage(Integer.toString(value), FONT_SIZE, Color.GREEN),
+                new RectangleImage(TILE_WIDTH, TILE_HEIGHT, OutlineMode.OUTLINE, Color.BLACK));
+
+    }
+}
+
 class TestGame extends World {
 
+    ArrayList<ArrayList<Tile>> tiles;
     int TILE_WIDTH = 1500 / 4;
     int TILE_HEIGHT = 1500 / 4;
     int FONT_SIZE = 44;
     int WIDTH = 1500;
     int HEIGHT = 1500;
-    int VStep = HEIGHT / 4;
-    int HSTEP = WIDTH / 4;
-    int col = 0;
-    int row = 0;
+    int STEP = HEIGHT / 4;
+    int COL = 4;
+    int ROW = 4;
+
+    Random rand = new Random();
+
+    TestGame() {
+        this.tiles = new ArrayList<ArrayList<Tile>>();
+        int i = 0;
+        for (int c = 0; c < COL; c++) {
+            ArrayList<Tile> row = new ArrayList<Tile>();
+            for (int r = 0; r < ROW; r++) {
+                row.add(new Tile(i));
+                i++;
+            }
+            this.tiles.add(row);
+        }
+    }
 
     public WorldScene makeScene() {
 
         WorldImage background = new RectangleImage(WIDTH, HEIGHT, OutlineMode.OUTLINE, Color.BLACK);
         // draw Tile Image
-        WorldImage finImg = new OverlayImage(new TextImage("5", FONT_SIZE,
-                Color.GREEN),
-                new RectangleImage(TILE_WIDTH, TILE_HEIGHT, OutlineMode.SOLID, Color.GREEN));
+        ArrayList<Integer> randColArr = new ArrayList<Integer>();
+        ArrayList<Integer> randRowArr = new ArrayList<Integer>();
 
         // add tile image to background
+        for (int r = 0; r < ROW; r++) {
+            int randRow = this.generateRand(randRowArr);
+            randRowArr.add(randRow);
 
-        background = new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, 0, -VStep, background);
-        background = new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, -HSTEP * 3, 0, background);
-        background = new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, -HSTEP * 2, 0, background);
-        background = new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, -HSTEP, 0, background);
-        background = new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, 0, 0, background);
+            for (int c = 0; c < COL; c++) {
+                int randCol = this.generateRand(randColArr);
+                randColArr.add(randCol);
+                background = this.tiles.get(randCol).get(randRow).drawAt(-1 * STEP * c, -1 * STEP * r, background);
+            }
+        }
 
         WorldScene scene = this.getEmptyScene();
         // WorldImage circle = new CircleImage(400, OutlineMode.SOLID, Color.BLACK);
@@ -40,6 +84,15 @@ class TestGame extends World {
 
         scene.placeImageXY(background.movePinhole(-1 * (WIDTH / 2), -1 * (HEIGHT / 2)), 0, 0);
         return scene;
+    }
+
+    private int generateRand(ArrayList<Integer> arr) {
+        if (arr.size() == 0) {
+            return 0;
+        } else {
+
+            return arr.get(arr.size() - 1) + 1;
+        }
     }
 }
 

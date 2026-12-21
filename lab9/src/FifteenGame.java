@@ -27,21 +27,6 @@ class Utils {
         return newArray;
     }
 
-    // I learnt from defining this method that in order to change
-    // the actual value of an object passed as a parameter
-    // you shouldn't just assign the parameters value to the new desired value
-    // cause the parameter is only a copy of the address where the actual object
-    // lives
-    // and assigning it to a new value doesn't change the value of the actual object
-    // it's only creating a completely new object and make the parameter refers to
-    // it
-    // so to change the data of the given object you have to reach it's properties
-    // and
-    // change it's value.
-    // and that happens with arrays by calling the array methods. like set() and
-    // remove()
-    // or by getting the class property like book.title =
-    // those are the ways to actually change the objects value;
     <T> void removeExcept(ArrayList<T> arr, Predicate<T> pred) {
         ArrayList<T> newArray = this.filter(arr, pred);
         int oldArrSize = arr.size();
@@ -66,7 +51,7 @@ class Tile {
     int value;
     int TILE_WIDTH = 1500 / 4;
     int TILE_HEIGHT = 1500 / 4;
-    int FONT_SIZE = 22;
+    int FONT_SIZE = 100;
 
     Tile(int value) {
         this.value = value;
@@ -95,6 +80,7 @@ class FifteenGame extends World {
     int WIDTH = 1500;
     int HEIGHT = 1500;
     int STEP = WIDTH / ROW;
+    Random rand = new Random();
 
     FifteenGame() {
         this.tiles = new ArrayList<ArrayList<Tile>>();
@@ -113,23 +99,11 @@ class FifteenGame extends World {
     public WorldScene makeScene() {
 
         WorldImage background = new RectangleImage(WIDTH, HEIGHT, OutlineMode.OUTLINE, Color.BLACK);
-        Random rand = new Random();
-        ArrayList<Integer> randColArr = new ArrayList<Integer>();
-        ArrayList<Integer> randRowArr = new ArrayList<Integer>();
 
         for (int r = 0; r < ROW; r++) {
-            Integer randRow = rand.nextInt(4);
-            while (randRowArr.contains(randRow)) {
-                randRow = rand.nextInt(4);
-            }
-            randRowArr.add(randRow);
-            Integer randCol = rand.nextInt(4);
-            while (randColArr.contains(randCol)) {
-                randCol = rand.nextInt(4);
-            }
-            randColArr.add(randCol);
+
             for (int c = 0; c < COL; c++) {
-                background = this.tiles.get(randRow).get(randCol).drawAt(-1 * STEP * c, -1 * STEP * r, background);
+                background = this.tiles.get(c).get(r).drawAt(-1 * STEP * c, -1 * STEP * r, background);
             }
         }
 
@@ -145,6 +119,15 @@ class FifteenGame extends World {
         // needs to handle up, down, left, right to move the hole
         // extra: handle "u" to undo moves
 
+    }
+
+    private int generateRand(ArrayList<Integer> arr) {
+        if (arr.size() == 0) {
+            return 0;
+        } else {
+
+            return arr.get(arr.size() - 1) + 1;
+        }
     }
 }
 
