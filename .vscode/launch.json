@@ -3,6 +3,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "ExampleTestGame",
+      "request": "launch",
+      "mainClass": "ExampleTestGame",
+      "projectName": "class-based-program-design_d0599225"
+    },
+    {
+      "type": "java",
       "name": "ExampleFifteenGame",
       "request": "launch",
       "mainClass": "ExampleFifteenGame",

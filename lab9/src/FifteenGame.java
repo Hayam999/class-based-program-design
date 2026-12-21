@@ -139,7 +139,9 @@ class FifteenGame extends World {
         }
 
         WorldScene scene = this.getEmptyScene();
-        scene.placeImageXY(background, 0, 0);
+
+        scene.placeImageXY(background.movePinhole(-1 * (WIDTH / 2), -1 * (HEIGHT / 2)), 0, 0);
+
         return scene;
     }
 
