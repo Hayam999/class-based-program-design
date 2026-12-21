@@ -76,11 +76,7 @@ class Tile {
     WorldImage drawAt(int col, int row, WorldImage background) {
         WorldImage finImg = this.drawTileSquare(this.value);
 
-        // TODO change the pinhole of finImg to be 0,0 so that overlaying it on top of
-        // the image would be correct;
-        return new VisiblePinholeImage(
-                new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, background, col, row, finImg))
-                .movePinhole(-1 * TILE_WIDTH, -1 * TILE_HEIGHT);
+        return new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, col, row, background);
 
     }
 
@@ -96,8 +92,9 @@ class FifteenGame extends World {
     ArrayList<ArrayList<Tile>> tiles;
     int COL = 4;
     int ROW = 4;
-    int WIDTH = 1500 / 4;
-    int HEIGHT = 1500 / 4;
+    int WIDTH = 1500;
+    int HEIGHT = 1500;
+    int STEP = WIDTH / ROW;
 
     FifteenGame() {
         this.tiles = new ArrayList<ArrayList<Tile>>();
@@ -116,8 +113,6 @@ class FifteenGame extends World {
     public WorldScene makeScene() {
 
         WorldImage background = new RectangleImage(WIDTH, HEIGHT, OutlineMode.OUTLINE, Color.BLACK);
-        int xFraction = WIDTH / COL;
-        int yFraction = HEIGHT / ROW;
         Random rand = new Random();
         ArrayList<Integer> randColArr = new ArrayList<Integer>();
         ArrayList<Integer> randRowArr = new ArrayList<Integer>();
@@ -134,7 +129,7 @@ class FifteenGame extends World {
             }
             randColArr.add(randCol);
             for (int c = 0; c < COL; c++) {
-                background = this.tiles.get(randRow).get(randCol).drawAt(c * xFraction, r * yFraction, background);
+                background = this.tiles.get(randRow).get(randCol).drawAt(-1 * STEP * c, -1 * STEP * r, background);
             }
         }
 

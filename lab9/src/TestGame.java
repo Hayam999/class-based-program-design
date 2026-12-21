@@ -6,11 +6,13 @@ import java.awt.Color;
 
 class TestGame extends World {
 
-    int TILE_WIDTH = 1500 / 8;
-    int TILE_HEIGHT = 1500 / 8;
+    int TILE_WIDTH = 1500 / 4;
+    int TILE_HEIGHT = 1500 / 4;
     int FONT_SIZE = 44;
     int WIDTH = 1500;
     int HEIGHT = 1500;
+    int VStep = HEIGHT / 4;
+    int HSTEP = WIDTH / 4;
     int col = 0;
     int row = 0;
 
@@ -24,7 +26,12 @@ class TestGame extends World {
 
         // add tile image to background
 
-        background = new OverlayImage(background, finImg);
+        background = new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, 0, -VStep, background);
+        background = new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, -HSTEP * 3, 0, background);
+        background = new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, -HSTEP * 2, 0, background);
+        background = new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, -HSTEP, 0, background);
+        background = new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, 0, 0, background);
+
         WorldScene scene = this.getEmptyScene();
         // WorldImage circle = new CircleImage(400, OutlineMode.SOLID, Color.BLACK);
         // WorldImage circleWrapper = new RectangleImage(800, 800, OutlineMode.OUTLINE,
