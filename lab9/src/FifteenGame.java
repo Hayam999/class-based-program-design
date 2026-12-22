@@ -66,9 +66,19 @@ class Tile {
     }
 
     private WorldImage drawTileSquare(int value) {
-        return new OverlayImage(new TextImage(Integer.toString(value), FONT_SIZE, Color.GREEN),
+        String strVal;
+        if (value == 0) {
+            strVal = " ";
+        } else {
+            strVal = Integer.toString(value);
+        }
+        return new OverlayImage(new TextImage(strVal, FONT_SIZE, Color.GREEN),
                 new RectangleImage(TILE_WIDTH, TILE_HEIGHT, OutlineMode.OUTLINE, Color.BLACK));
 
+    }
+
+    public boolean same(Tile t) {
+        return this.value == t.value;
     }
 
 }
@@ -129,6 +139,11 @@ class FifteenGame extends World {
         return scene;
     }
 
+    FifteenGame(ArrayList<ArrayList<Tile>> tiles, ArrayList<ArrayList<Tile>> shuffledTiles) {
+        this.tiles = tiles;
+        this.shuffledTiles = shuffledTiles;
+    }
+
     // handles keystrokes
     public void onKeyEvent(String k) {
         // needs to handle up, down, left, right to move the hole
@@ -149,19 +164,52 @@ class FifteenGame extends World {
     // TODO check if the tiles in this.shuffledTiles has the same order as
     // this.tiles
     // NOTE this method is what the world ends at
-    private boolean shuffledTilesSameAsTile() {
-        return true;
+
+    public boolean shuffledTilesSameAsTile() {
+        boolean allTrue = true;
+        for (int r = 0; r < ROW; r++) {
+            for (int c = 0; c < COL; c++) {
+                allTrue = allTrue && (this.tiles.get(r).get(c).same(this.shuffledTiles.get(r).get(c)));
+
+            }
+        }
+        return allTrue;
     }
 }
 
 class ExampleFifteenGame {
     ArrayList<Integer> arr1;
     Utils utils;
+    FifteenGame winnerState;
+    FifteenGame playingState;
 
     void initData() {
 
         arr1 = new ArrayList<Integer>(Arrays.asList(1, 3, 4, 5, 7, 8));
         utils = new Utils();
+
+        ArrayList<ArrayList<Tile>> tiles = new ArrayList<ArrayList<Tile>>(Arrays.asList(
+                new ArrayList<Tile>(Arrays.asList(new Tile(0), new Tile(1),
+                        new Tile(2), new Tile(3))),
+                new ArrayList<Tile>(Arrays.asList(new Tile(4), new Tile(5),
+                        new Tile(6), new Tile(7))),
+                new ArrayList<Tile>(Arrays.asList(new Tile(8), new Tile(9),
+                        new Tile(10), new Tile(11))),
+                new ArrayList<Tile>(Arrays.asList(new Tile(12), new Tile(13),
+                        new Tile(14), new Tile(15)))));
+
+        ArrayList<ArrayList<Tile>> shuffledtiles = new ArrayList<ArrayList<Tile>>(Arrays.asList(
+                new ArrayList<Tile>(Arrays.asList(new Tile(9), new Tile(2),
+                        new Tile(1), new Tile(3))),
+                new ArrayList<Tile>(Arrays.asList(new Tile(7), new Tile(5),
+                        new Tile(6), new Tile(4))),
+                new ArrayList<Tile>(Arrays.asList(new Tile(8), new Tile(0),
+                        new Tile(10), new Tile(11))),
+                new ArrayList<Tile>(Arrays.asList(new Tile(15), new Tile(13),
+                        new Tile(14), new Tile(12)))));
+
+        winnerState = new FifteenGame(tiles, tiles);
+        playingState = new FifteenGame(tiles, shuffledtiles);
     }
 
     void removeOddFromArr1() {
@@ -174,10 +222,16 @@ class ExampleFifteenGame {
         t.checkExpect(this.arr1.size(), 2);
     }
 
-    void testGame(Tester t) {
-        FifteenGame g = new FifteenGame();
-        g.bigBang(1500, 1500);
+    void testShuffledTilesSameAsTile(Tester t) {
+        initData();
+        t.checkExpect(this.winnerState.shuffledTilesSameAsTile(), true);
+        t.checkExpect(this.playingState.shuffledTilesSameAsTile(), false);
     }
+
+    // void testGame(Tester t) {
+    // FifteenGame g = new FifteenGame();
+    // g.bigBang(1500, 1500);
+    // }
 
     public static void main(String[] args) {
 
@@ -192,13 +246,14 @@ class ExampleFifteenGame {
         // debugging, put your breakpoint inside that method, then hit
         // Debug (F5) on this file/config.
         // ------------------------------------------------------------
-        ExampleFifteenGame ex = new ExampleFifteenGame();
-        ex.testGame(new Tester());
+        // ExampleFifteenGame ex = new ExampleFifteenGame();
+        // ex.initData();
+        // ex.playingState.shuffledTilesSameAsTile();
 
         // ============================================================
 
         // NORMAL MODE: runs the full test suite (has the 60ms timeout,
         // fine for a plain run, awkward if you're paused at a breakpoint)
-        // Tester.runReport(new ExampleFifteenGame(), false, false);
+        Tester.runReport(new ExampleFifteenGame(), false, false);
     }
 }
