@@ -86,6 +86,7 @@ class FifteenGame extends World {
 
     FifteenGame() {
         this.tiles = new ArrayList<ArrayList<Tile>>();
+        this.shuffledTiles = new ArrayList<ArrayList<Tile>>();
         int i = 0;
         for (int c = 0; c < COL; c++) {
             ArrayList<Tile> row = new ArrayList<Tile>();
@@ -96,15 +97,14 @@ class FifteenGame extends World {
             this.tiles.add(row);
         }
 
-        ArrayList<Integer> prevRowNums = new ArrayList<Integer>();
-        ArrayList<Integer> prevColNums = new ArrayList<Integer>();
+        ArrayList<Integer> prevNums = new ArrayList<Integer>();
+
         for (int r = 0; r < ROW; r++) {
-            int randRow = this.generateRand(prevRowNums);
             ArrayList<Tile> shuffledRow = new ArrayList<Tile>();
             for (int c = 0; c < COL; c++) {
-                int randCol = this.generateRand(prevColNums);
-                Tile randTile = this.tiles.get(randRow).get(randCol);
-                shuffledRow.add(randTile);
+                int randVal = this.generateRand(prevNums);
+                prevNums.add(randVal);
+                shuffledRow.add(new Tile(randVal));
             }
             this.shuffledTiles.add(shuffledRow);
         }
@@ -118,7 +118,7 @@ class FifteenGame extends World {
         for (int r = 0; r < ROW; r++) {
 
             for (int c = 0; c < COL; c++) {
-                background = this.tiles.get(c).get(r).drawAt(-1 * STEP * c, -1 * STEP * r, background);
+                background = this.shuffledTiles.get(c).get(r).drawAt(-1 * STEP * c, -1 * STEP * r, background);
             }
         }
 
@@ -136,11 +136,12 @@ class FifteenGame extends World {
 
     }
 
-    // TODO define it to generate a random number correctly;
+    // Generates a random number between 0 and ROW that does not exist in arr;
     private int generateRand(ArrayList<Integer> arr) {
-        int randNum = this.rand.nextInt(ROW);
+        int tileNumbers = ROW * COL;
+        int randNum = this.rand.nextInt(tileNumbers);
         while (arr.contains(randNum)) {
-            randNum = this.rand.nextInt(ROW);
+            randNum = this.rand.nextInt(tileNumbers);
         }
         return randNum;
     }
