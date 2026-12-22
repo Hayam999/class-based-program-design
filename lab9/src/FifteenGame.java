@@ -195,19 +195,40 @@ class FifteenGame extends World {
 
     public boolean possibleMove(String move) {
         // x = index of the inner array, y = index of the outer array;
+        // assuming left will make the tile move to the left of the screen;
 
         if (move == "up") {
-
+            if (currentEmpyTilePos.y <= 0) {
+                return false;
+            } else
+                return true;
         } else if (move == "down") {
-
+            if (currentEmpyTilePos.y >= ROW - 1) {
+                return false;
+            } else {
+                return true;
+            }
         } else if (move == "left") {
-
+            if (currentEmpyTilePos.x >= COL - 1) {
+                return false;
+            } else {
+                return true;
+            }
         } else if (move == "right") {
+            if (currentEmpyTilePos.x <= 0) {
+                return false;
+            } else
+                return true;
 
         } else if (move == "u") {
+            if (this.movesHistory.size() <= 0) {
+                return false;
+            }
+            return true;
 
+        } else {
+            return false;
         }
-        return true;
     }
 
     // Generates a random number between 0 and ROW that does not exist in arr;
