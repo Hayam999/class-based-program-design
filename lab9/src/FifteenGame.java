@@ -176,21 +176,63 @@ class FifteenGame extends World {
     public void onKeyEvent(String k) {
         // needs to handle up, down, left, right to move the hole
         // extra: handle "u" to undo moves
+
+        // TODO discover why pressing the keys do not case any change in the game state
         if (this.possibleMove(k)) {
-
+            if (k == "up") {
+                this.moveUp();
+            } else if (k == "down") {
+                this.moveDown();
+            } else if (k == "left") {
+                this.moveLeft();
+            } else if (k == "right") {
+                this.moveRight();
+            } else if (k == "u") {
+                this.undoMove();
+            }
+            updateMovesHistory(k);
         }
+    }
 
-        if (k == "up") {
-        } else if (k == "down") {
+    public void moveUp() {
+        int row = this.currentEmpyTilePos.y;
+        int col = this.currentEmpyTilePos.x;
 
-        } else if (k == "left") {
+        Tile mtTile = this.shuffledTiles.get(row).get(col);
+        Tile upperTile = this.shuffledTiles.get(row - 1).get(col);
+        this.shuffledTiles.get(row - 1).set(col, mtTile);
+        this.shuffledTiles.get(row).set(col, upperTile);
+        updateCurrnetEmptyTilePos(col, row - 1);
+    }
 
-        } else if (k == "right") {
+    public void moveDown() {
 
-        } else if (k == "u") {
+    }
 
+    public void moveLeft() {
+
+    }
+
+    public void moveRight() {
+
+    }
+
+    public void undoMove() {
+
+    }
+
+    public void updateCurrnetEmptyTilePos(int x, int y) {
+        this.currentEmpyTilePos = new Posn(x, y);
+    }
+
+    public void updateMovesHistory(String move) {
+        if (move == "u") {
+            // remove the first move of the list
+        } else {
+            if (move == "up" || move == "down" || move == "left" || move == "right") {
+                // add the move to the front of movesHistory
+            }
         }
-
     }
 
     public boolean possibleMove(String move) {
@@ -323,10 +365,11 @@ class ExampleFifteenGame {
         t.checkExpect(winnerState.getEmptyTilePos(), new Posn(0, 0));
         t.checkExpect(playingState.getEmptyTilePos(), new Posn(1, 2));
     }
-    // void testGame(Tester t) {
-    // FifteenGame g = new FifteenGame();
-    // g.bigBang(1500, 1500);
-    // }
+
+    void testGame(Tester t) {
+        FifteenGame g = new FifteenGame();
+        g.bigBang(1500, 1500);
+    }
 
     public static void main(String[] args) {
 
@@ -341,14 +384,14 @@ class ExampleFifteenGame {
         // debugging, put your breakpoint inside that method, then hit
         // Debug (F5) on this file/config.
         // ------------------------------------------------------------
-        // ExampleFifteenGame ex = new ExampleFifteenGame();
-        // ex.initData();
-        // ex.playingState.shuffledTilesSameAsTile();
+        ExampleFifteenGame ex = new ExampleFifteenGame();
+
+        ex.testGame(new Tester());
 
         // ============================================================
 
         // NORMAL MODE: runs the full test suite (has the 60ms timeout,
         // fine for a plain run, awkward if you're paused at a breakpoint)
-        Tester.runReport(new ExampleFifteenGame(), false, false);
+        // Tester.runReport(new ExampleFifteenGame(), false, false);
     }
 }
