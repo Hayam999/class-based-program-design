@@ -138,12 +138,11 @@ class FifteenGame extends World {
 
     // TODO define it to generate a random number correctly;
     private int generateRand(ArrayList<Integer> arr) {
-        if (arr.size() == 0) {
-            return 0;
-        } else {
-
-            return arr.get(arr.size() - 1) + 1;
+        int randNum = this.rand.nextInt(ROW);
+        while (arr.contains(randNum)) {
+            randNum = this.rand.nextInt(ROW);
         }
+        return randNum;
     }
 
     // TODO check if the tiles in this.shuffledTiles has the same order as
