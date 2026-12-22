@@ -94,10 +94,13 @@ class FifteenGame extends World {
     int STEP = WIDTH / ROW;
     Random rand = new Random();
     int FONT_SIZE = 100;
+    ArrayList<String> movesHistory;
+    Posn currentEmpyTilePos;
 
     FifteenGame() {
         this.tiles = new ArrayList<ArrayList<Tile>>();
         this.shuffledTiles = new ArrayList<ArrayList<Tile>>();
+        this.movesHistory = new ArrayList<String>();
         int i = 0;
         for (int c = 0; c < COL; c++) {
             ArrayList<Tile> row = new ArrayList<Tile>();
@@ -116,9 +119,38 @@ class FifteenGame extends World {
                 int randVal = this.generateRand(prevNums);
                 prevNums.add(randVal);
                 shuffledRow.add(new Tile(randVal));
+                if (randVal == 0) {
+                    this.currentEmpyTilePos = new Posn(r, c);
+                }
             }
             this.shuffledTiles.add(shuffledRow);
         }
+
+        this.currentEmpyTilePos = this.calcEmptyTilePos();
+    }
+
+    FifteenGame(ArrayList<ArrayList<Tile>> tiles, ArrayList<ArrayList<Tile>> shuffledTiles) {
+        this.tiles = tiles;
+        this.shuffledTiles = shuffledTiles;
+        this.movesHistory = new ArrayList<String>();
+        this.currentEmpyTilePos = this.calcEmptyTilePos();
+
+    }
+
+    public Posn calcEmptyTilePos() {
+        Posn tilePos = new Posn(0, 0);
+        for (int r = 0; r < ROW; r++) {
+            for (int c = 0; c < COL; c++) {
+                if (this.shuffledTiles.get(r).get(c).value == 0) {
+                    tilePos = new Posn(c, r);
+                }
+            }
+        }
+        return tilePos;
+    }
+
+    public Posn getEmptyTilePos() {
+        return this.currentEmpyTilePos;
     }
 
     // draws the game
@@ -140,16 +172,42 @@ class FifteenGame extends World {
         return scene;
     }
 
-    FifteenGame(ArrayList<ArrayList<Tile>> tiles, ArrayList<ArrayList<Tile>> shuffledTiles) {
-        this.tiles = tiles;
-        this.shuffledTiles = shuffledTiles;
-    }
-
     // handles keystrokes
     public void onKeyEvent(String k) {
         // needs to handle up, down, left, right to move the hole
         // extra: handle "u" to undo moves
+        if (this.possibleMove(k)) {
 
+        }
+
+        if (k == "up") {
+        } else if (k == "down") {
+
+        } else if (k == "left") {
+
+        } else if (k == "right") {
+
+        } else if (k == "u") {
+
+        }
+
+    }
+
+    public boolean possibleMove(String move) {
+        // x = index of the inner array, y = index of the outer array;
+
+        if (move == "up") {
+
+        } else if (move == "down") {
+
+        } else if (move == "left") {
+
+        } else if (move == "right") {
+
+        } else if (move == "u") {
+
+        }
+        return true;
     }
 
     // Generates a random number between 0 and ROW that does not exist in arr;
@@ -239,6 +297,11 @@ class ExampleFifteenGame {
         t.checkExpect(this.playingState.shuffledTilesSameAsTile(), false);
     }
 
+    void testMtTilePos(Tester t) {
+        initData();
+        t.checkExpect(winnerState.getEmptyTilePos(), new Posn(0, 0));
+        t.checkExpect(playingState.getEmptyTilePos(), new Posn(1, 2));
+    }
     // void testGame(Tester t) {
     // FifteenGame g = new FifteenGame();
     // g.bigBang(1500, 1500);
