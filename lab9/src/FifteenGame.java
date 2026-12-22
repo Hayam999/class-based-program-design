@@ -93,6 +93,7 @@ class FifteenGame extends World {
     int HEIGHT = 1500;
     int STEP = WIDTH / ROW;
     Random rand = new Random();
+    int FONT_SIZE = 100;
 
     FifteenGame() {
         this.tiles = new ArrayList<ArrayList<Tile>>();
@@ -161,7 +162,7 @@ class FifteenGame extends World {
         return randNum;
     }
 
-    // TODO check if the tiles in this.shuffledTiles has the same order as
+    // check if the tiles in this.shuffledTiles has the same order as
     // this.tiles
     // NOTE this method is what the world ends at
 
@@ -174,6 +175,16 @@ class FifteenGame extends World {
             }
         }
         return allTrue;
+    }
+
+    public WorldScene lastScene(String msg) {
+
+        WorldScene scene = this.getEmptyScene();
+        WorldImage finalScene = new OverlayImage(
+                new RectangleImage(WIDTH, HEIGHT, OutlineMode.OUTLINE, Color.GREEN),
+                new TextImage(msg, FONT_SIZE * 4, Color.BLUE));
+        scene.placeImageXY(finalScene.movePinhole(-1 * (WIDTH / 2), -1 * (HEIGHT / 2)), 0, 0);
+        return scene;
     }
 }
 
