@@ -70,11 +70,13 @@ class Tile {
                 new RectangleImage(TILE_WIDTH, TILE_HEIGHT, OutlineMode.OUTLINE, Color.BLACK));
 
     }
+
 }
 
 class FifteenGame extends World {
     // represents the rows of tiles
     ArrayList<ArrayList<Tile>> tiles;
+    ArrayList<ArrayList<Tile>> shuffledTiles;
     int COL = 4;
     int ROW = 4;
     int WIDTH = 1500;
@@ -92,6 +94,19 @@ class FifteenGame extends World {
                 i++;
             }
             this.tiles.add(row);
+        }
+
+        ArrayList<Integer> prevRowNums = new ArrayList<Integer>();
+        ArrayList<Integer> prevColNums = new ArrayList<Integer>();
+        for (int r = 0; r < ROW; r++) {
+            int randRow = this.generateRand(prevRowNums);
+            ArrayList<Tile> shuffledRow = new ArrayList<Tile>();
+            for (int c = 0; c < COL; c++) {
+                int randCol = this.generateRand(prevColNums);
+                Tile randTile = this.tiles.get(randRow).get(randCol);
+                shuffledRow.add(randTile);
+            }
+            this.shuffledTiles.add(shuffledRow);
         }
     }
 
@@ -121,6 +136,7 @@ class FifteenGame extends World {
 
     }
 
+    // TODO define it to generate a random number correctly;
     private int generateRand(ArrayList<Integer> arr) {
         if (arr.size() == 0) {
             return 0;
@@ -128,6 +144,13 @@ class FifteenGame extends World {
 
             return arr.get(arr.size() - 1) + 1;
         }
+    }
+
+    // TODO check if the tiles in this.shuffledTiles has the same order as
+    // this.tiles
+    // NOTE this method is what the world ends at
+    private boolean shuffledTilesSameAsTile() {
+        return true;
     }
 }
 
