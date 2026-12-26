@@ -243,7 +243,17 @@ class FifteenGame extends World {
     }
 
     public void undoMove() {
+        String prevMove = this.movesHistory.get(this.movesHistory.size() - 1);
 
+        if (prevMove.equals("up")) {
+            this.moveDown();
+        } else if (prevMove.equals("down")) {
+            this.moveUp();
+        } else if (prevMove.equals("left")) {
+            this.moveRight();
+        } else if (prevMove.equals("right")) {
+            this.moveLeft();
+        }
     }
 
     public void updateCurrnetEmptyTilePos(int x, int y) {
@@ -251,11 +261,12 @@ class FifteenGame extends World {
     }
 
     public void updateMovesHistory(String move) {
-        if (move == "u") {
-            // remove the first move of the list
+        if (move.equals("u")) {
+
+            this.movesHistory.remove(this.movesHistory.size() - 1);
         } else {
-            if (move == "up" || move == "down" || move == "left" || move == "right") {
-                // add the move to the front of movesHistory
+            if (move.equals("up") || move.equals("down") || move.equals("left") || move.equals("right")) {
+                this.movesHistory.add(move);
             }
         }
     }
