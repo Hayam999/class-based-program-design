@@ -102,9 +102,9 @@ class FifteenGame extends World {
         this.shuffledTiles = new ArrayList<ArrayList<Tile>>();
         this.movesHistory = new ArrayList<String>();
         int i = 0;
-        for (int c = 0; c < COL; c++) {
+        for (int r = 0; r < ROW; r++) {
             ArrayList<Tile> row = new ArrayList<Tile>();
-            for (int r = 0; r < ROW; r++) {
+            for (int c = 0; c < COL; c++) {
                 row.add(new Tile(i));
                 i++;
             }
@@ -120,7 +120,7 @@ class FifteenGame extends World {
                 prevNums.add(randVal);
                 shuffledRow.add(new Tile(randVal));
                 if (randVal == 0) {
-                    this.currentEmpyTilePos = new Posn(r, c);
+                    this.currentEmpyTilePos = new Posn(c, r);
                 }
             }
             this.shuffledTiles.add(shuffledRow);
@@ -161,7 +161,7 @@ class FifteenGame extends World {
         for (int r = 0; r < ROW; r++) {
 
             for (int c = 0; c < COL; c++) {
-                background = this.shuffledTiles.get(c).get(r).drawAt(-1 * STEP * c, -1 * STEP * r, background);
+                background = this.shuffledTiles.get(r).get(c).drawAt(-1 * STEP * c, -1 * STEP * r, background);
             }
         }
 
@@ -178,16 +178,17 @@ class FifteenGame extends World {
         // extra: handle "u" to undo moves
 
         // TODO discover why pressing the keys do not case any change in the game state
+
         if (this.possibleMove(k)) {
-            if (k == "up") {
+            if (k.equals("up")) {
                 this.moveUp();
-            } else if (k == "down") {
+            } else if (k.equals("down")) {
                 this.moveDown();
-            } else if (k == "left") {
+            } else if (k.equals("left")) {
                 this.moveLeft();
-            } else if (k == "right") {
+            } else if (k.equals("right")) {
                 this.moveRight();
-            } else if (k == "u") {
+            } else if (k.equals("u")) {
                 this.undoMove();
             }
             updateMovesHistory(k);
@@ -197,6 +198,7 @@ class FifteenGame extends World {
     public void moveUp() {
         int row = this.currentEmpyTilePos.y;
         int col = this.currentEmpyTilePos.x;
+        System.out.println("I'm in moveUp");
 
         Tile mtTile = this.shuffledTiles.get(row).get(col);
         Tile upperTile = this.shuffledTiles.get(row - 1).get(col);
@@ -239,37 +241,38 @@ class FifteenGame extends World {
         // x = index of the inner array, y = index of the outer array;
         // assuming left will make the tile move to the left of the screen;
 
-        if (move == "up") {
+        if (move.equals("up")) {
+
             if (currentEmpyTilePos.y <= 0) {
                 return false;
             } else
                 return true;
-        } else if (move == "down") {
+        } else if (move.equals("down")) {
             if (currentEmpyTilePos.y >= ROW - 1) {
                 return false;
             } else {
                 return true;
             }
-        } else if (move == "left") {
+        } else if (move.equals("left")) {
             if (currentEmpyTilePos.x >= COL - 1) {
                 return false;
             } else {
                 return true;
             }
-        } else if (move == "right") {
+        } else if (move.equals("right")) {
             if (currentEmpyTilePos.x <= 0) {
                 return false;
             } else
                 return true;
 
-        } else if (move == "u") {
+        } else if (move.equals("u")) {
             if (this.movesHistory.size() <= 0) {
                 return false;
             }
             return true;
 
         } else {
-            return false;
+            return true;
         }
     }
 
