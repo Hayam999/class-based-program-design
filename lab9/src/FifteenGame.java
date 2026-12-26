@@ -232,6 +232,14 @@ class FifteenGame extends World {
 
     public void moveRight() {
 
+        int row = this.currentEmpyTilePos.y;
+        int col = this.currentEmpyTilePos.x;
+
+        Tile mtTile = this.shuffledTiles.get(row).get(col);
+        Tile rightTile = this.shuffledTiles.get(row).get(col + 1);
+        this.shuffledTiles.get(row).set(col + 1, mtTile);
+        this.shuffledTiles.get(row).set(col, rightTile);
+        updateCurrnetEmptyTilePos(col + 1, row);
     }
 
     public void undoMove() {
