@@ -220,6 +220,14 @@ class FifteenGame extends World {
 
     public void moveLeft() {
 
+        int row = this.currentEmpyTilePos.y;
+        int col = this.currentEmpyTilePos.x;
+
+        Tile mtTile = this.shuffledTiles.get(row).get(col);
+        Tile leftTile = this.shuffledTiles.get(row).get(col - 1);
+        this.shuffledTiles.get(row).set(col - 1, mtTile);
+        this.shuffledTiles.get(row).set(col, leftTile);
+        updateCurrnetEmptyTilePos(col - 1, row);
     }
 
     public void moveRight() {
@@ -261,13 +269,13 @@ class FifteenGame extends World {
                 return true;
             }
         } else if (move.equals("left")) {
-            if (currentEmpyTilePos.x >= COL - 1) {
+            if (currentEmpyTilePos.x <= 0) {
                 return false;
             } else {
                 return true;
             }
         } else if (move.equals("right")) {
-            if (currentEmpyTilePos.x <= 0) {
+            if (currentEmpyTilePos.x >= COL - 1) {
                 return false;
             } else
                 return true;
