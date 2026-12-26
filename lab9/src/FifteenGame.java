@@ -198,7 +198,6 @@ class FifteenGame extends World {
     public void moveUp() {
         int row = this.currentEmpyTilePos.y;
         int col = this.currentEmpyTilePos.x;
-        System.out.println("I'm in moveUp");
 
         Tile mtTile = this.shuffledTiles.get(row).get(col);
         Tile upperTile = this.shuffledTiles.get(row - 1).get(col);
@@ -209,6 +208,14 @@ class FifteenGame extends World {
 
     public void moveDown() {
 
+        int row = this.currentEmpyTilePos.y;
+        int col = this.currentEmpyTilePos.x;
+
+        Tile mtTile = this.shuffledTiles.get(row).get(col);
+        Tile downTile = this.shuffledTiles.get(row + 1).get(col);
+        this.shuffledTiles.get(row + 1).set(col, mtTile);
+        this.shuffledTiles.get(row).set(col, downTile);
+        updateCurrnetEmptyTilePos(col, row + 1);
     }
 
     public void moveLeft() {
