@@ -9,6 +9,7 @@ class Cell {
     // In logical coordinates, with the origin at the top-left corner of the screen
     int x;
     int y;
+    int index;
     Color color;
     boolean flooded;
     // the four adjacent cells to this one
@@ -16,17 +17,129 @@ class Cell {
     Cell top;
     Cell right;
     Cell bottom;
+
+    static int WIDTH = 20;
+    static int HEIGHT = 20;
+
+    Cell(int index, Posn pos) {
+        this.x = pos.x;
+        this.y = pos.y;
+        this.index = index;
+        this.top = null;
+        this.bottom = null;
+        this.left = null;
+        this.right = null;
+        // TODO define the color randomly
+        this.color = Color.RED;
+        this.flooded = false;
+
+    }
+
+    public void updateAroundCells(Cell top, Cell bottom, Cell left, Cell right) {
+        this.top = top;
+        this.bottom = bottom;
+        this.left = left;
+        this.right = right;
+    }
+
+    WorldImage drawAt(WorldImage background) {
+        WorldImage finImg = this.drawTileSquare(this.index);
+
+        return new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, this.x, this.y, background);
+
+    }
+
+    private WorldImage drawTileSquare(int value) {
+        String strVal;
+        if (value == 0) {
+            strVal = " ";
+        } else {
+            strVal = Integer.toString(value);
+        }
+        return new OverlayImage(new TextImage(strVal, 30, Color.GREEN),
+                new RectangleImage(Cell.WIDTH, Cell.HEIGHT, OutlineMode.OUTLINE, Color.BLACK));
+
+    }
 }
 
 class FloodItWorld extends World {
     // All the cells of the game
     ArrayList<Cell> board;
+    // Defines an int constant
+    static int ROW = 3;
+    static int COL = 7;
+    static int BOARD_SIZE = FloodItWorld.ROW * FloodItWorld.COL;
+
+    // STEP is a constant wich represent the width of the cell square;
+    static int STEP = 20;
+    static int WIDTH = STEP * COL;
+    static int HEIGHT = STEP * ROW;
+
+    FloodItWorld() {
+        this.board = new ArrayList<Cell>();
+
+        int i = 0;
+        for (int r = 0; r < FloodItWorld.ROW; r++) {
+
+            for (int c = 0; c < FloodItWorld.COL; c++) {
+                this.board.add(new Cell(i, new Posn(c, r)));
+                i++;
+            }
+        }
+
+        // overrding the top, bottom, left, right of each cell in the board;
+        for (int n = 0; n < FloodItWorld.BOARD_SIZE; n++) {
+
+            Cell top;
+            Cell bottom;
+            Cell right;
+            Cell left;
+            Cell oldCell = this.board.get(n);
+
+            // defining top conditionally
+            if (n < FloodItWorld.COL) {
+                top = null;
+            } else {
+                top = this.board.get(n - FloodItWorld.COL);
+            }
+
+            // defining bottom conditionally
+            if (n + FloodItWorld.COL >= FloodItWorld.BOARD_SIZE) {
+                bottom = null;
+            } else {
+                bottom = this.board.get(n + FloodItWorld.COL);
+            }
+
+            // defining right conditionally
+            if ((n + 1 % FloodItWorld.COL == 0) || (n + 1 == FloodItWorld.BOARD_SIZE)) {
+                right = null;
+            } else {
+                right = this.board.get(n + 1);
+            }
+
+            // defining left conditionally
+            if (n % FloodItWorld.COL == 0) {
+                left = null;
+            } else {
+                left = this.board.get(n - 1);
+            }
+
+            oldCell.updateAroundCells(top, bottom, left, right);
+        }
+    }
 
     public WorldScene makeScene() {
 
+        WorldImage background = new RectangleImage(FloodItWorld.WIDTH, FloodItWorld.HEIGHT,
+                OutlineMode.OUTLINE, Color.BLACK);
+
+        for (int i = 0; i < FloodItWorld.BOARD_SIZE; i++) {
+            background = this.board.get(i).drawAt(background);
+        }
         WorldScene scene = this.getEmptyScene();
 
-        // scene.placeImageXY(image, 0, 0);
+        scene.placeImageXY(background.movePinhole(-1 * (FloodItWorld.WIDTH / 2),
+                -1 * (FloodItWorld.HEIGHT / 2)), 0, 0);
 
         return scene;
     }

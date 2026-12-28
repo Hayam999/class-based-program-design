@@ -177,8 +177,6 @@ class FifteenGame extends World {
         // needs to handle up, down, left, right to move the hole
         // extra: handle "u" to undo moves
 
-        // TODO discover why pressing the keys do not case any change in the game state
-
         if (this.possibleMove(k)) {
             if (k.equals("up")) {
                 this.moveUp();
@@ -393,6 +391,7 @@ class ExampleFifteenGame {
 
     void testShuffledTilesSameAsTile(Tester t) {
         initData();
+
         t.checkExpect(this.winnerState.shuffledTilesSameAsTile(), true);
         t.checkExpect(this.playingState.shuffledTilesSameAsTile(), false);
     }
