@@ -162,17 +162,14 @@ class FloodItWorld extends World {
 
     @Override
     public void onMouseClicked(Posn mouse) {
-
-        System.out.println(Integer.toString(this.getClickedCell(mouse.x, mouse.y)));
+        Cell clickedCell = this.getClickedCell(mouse.x, mouse.y);
     }
 
-    public int getClickedCell(int x, int y) {
-        int result = 0;
-        System.out.println("Insed getClickedCell");
+    public Cell getClickedCell(int x, int y) {
+        Cell result = new Cell(0, new Posn(0, 0), Color.RED);
         for (Cell cell : this.board) {
             if (cell.insideTheCell(x, y)) {
-                System.out.println("got the clicked cell");
-                result = cell.index;
+                result = cell;
             }
 
         }
