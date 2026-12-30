@@ -19,6 +19,10 @@ class Cell {
     Cell top;
     Cell right;
     Cell bottom;
+    int topBoundry;
+    int bottomBoundry;
+    int leftBoundry;
+    int rightBoundry;
 
     static int WIDTH = 100;
     static int HEIGHT = 100;
@@ -33,6 +37,10 @@ class Cell {
         this.right = null;
         this.color = color;
         this.flooded = false;
+        this.leftBoundry = x * WIDTH;
+        this.rightBoundry = (x + 1) * WIDTH;
+        this.topBoundry = y * HEIGHT;
+        this.bottomBoundry = (y + 1) * HEIGHT;
 
     }
 
@@ -41,6 +49,10 @@ class Cell {
         this.bottom = bottom;
         this.left = left;
         this.right = right;
+    }
+
+    public boolean insideTheCell(int x, int y) {
+        return (x >= this.leftBoundry && x <= this.rightBoundry && y >= this.topBoundry && y <= this.bottomBoundry);
     }
 
     WorldImage drawAt(WorldImage background) {
@@ -61,19 +73,22 @@ class Cell {
 class FloodItWorld extends World {
     // All the cells of the game
     ArrayList<Cell> board;
+    ArrayList<Integer> floodedArea;
     // Defines an int constant
-    static int ROW = 10;
-    static int COL = 10;
+    static int ROW = 15;
+    static int COL = 15;
     static int BOARD_SIZE = FloodItWorld.ROW * FloodItWorld.COL;
 
     // STEP is a constant wich represent the width of the cell square;
     static int STEP = 100;
     static int WIDTH = STEP * COL;
     static int HEIGHT = STEP * ROW;
+
     Random rand = new Random();
 
     FloodItWorld() {
         this.board = new ArrayList<Cell>();
+        this.floodedArea = new ArrayList<Integer>();
         ArrayList<Color> colors = new ArrayList<Color>(Arrays.asList(Color.RED, Color.GREEN,
                 Color.CYAN, Color.LIGHT_GRAY, Color.BLUE, Color.BLACK, Color.MAGENTA, Color.ORANGE,
                 Color.PINK, Color.YELLOW));
@@ -144,9 +159,48 @@ class FloodItWorld extends World {
 
         return scene;
     }
+
+    @Override
+    public void onMouseClicked(Posn mouse) {
+
+        System.out.println(Integer.toString(this.getClickedCell(mouse.x, mouse.y)));
+    }
+
+    public int getClickedCell(int x, int y) {
+        int result = 0;
+        System.out.println("Insed getClickedCell");
+        for (Cell cell : this.board) {
+            if (cell.insideTheCell(x, y)) {
+                System.out.println("got the clicked cell");
+                result = cell.index;
+            }
+
+        }
+        return result;
+    }
+
+    public Cell getCell(int index) {
+        return this.board.get(index);
+    }
 }
 
 class ExampleFloodIt {
+    FloodItWorld game;
+    Cell upperCell;
+    Cell middleCell;
+
+    void initData() {
+        game = new FloodItWorld();
+        upperCell = game.getCell(0);
+    }
+
+    void testInsideTheCell(Tester t) {
+        initData();
+        t.checkExpect(upperCell.insideTheCell(0, 0), true);
+        t.checkExpect(upperCell.insideTheCell(10, 20), true);
+        t.checkExpect(upperCell.insideTheCell(200, 200), false);
+
+    }
 
     void testGame(Tester t) {
         FloodItWorld g = new FloodItWorld();
@@ -167,13 +221,12 @@ class ExampleFloodIt {
         // Debug (F5) on this file/config.
         // ------------------------------------------------------------
         ExampleFloodIt ex = new ExampleFloodIt();
-
         ex.testGame(new Tester());
 
         // ============================================================
 
         // NORMAL MODE: runs the full test suite (has the 60ms timeout,
         // fine for a plain run, awkward if you're paused at a breakpoint)
-        // Tester.runReport(new ExampleFifteenGame(), false, false);
+        // Tester.runReport(new ExampleFloodIt(), false, false);
     }
 }
