@@ -18,8 +18,8 @@ class Cell {
     Cell right;
     Cell bottom;
 
-    static int WIDTH = 20;
-    static int HEIGHT = 20;
+    static int WIDTH = 100;
+    static int HEIGHT = 100;
 
     Cell(int index, Posn pos) {
         this.x = pos.x;
@@ -45,7 +45,8 @@ class Cell {
     WorldImage drawAt(WorldImage background) {
         WorldImage finImg = this.drawTileSquare(this.index);
 
-        return new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, this.x, this.y, background);
+        return new OverlayOffsetAlign(AlignModeX.LEFT, AlignModeY.TOP, finImg, this.x * WIDTH * -1,
+                this.y * HEIGHT * -1, background);
 
     }
 
@@ -66,12 +67,12 @@ class FloodItWorld extends World {
     // All the cells of the game
     ArrayList<Cell> board;
     // Defines an int constant
-    static int ROW = 3;
-    static int COL = 7;
+    static int ROW = 10;
+    static int COL = 10;
     static int BOARD_SIZE = FloodItWorld.ROW * FloodItWorld.COL;
 
     // STEP is a constant wich represent the width of the cell square;
-    static int STEP = 20;
+    static int STEP = 100;
     static int WIDTH = STEP * COL;
     static int HEIGHT = STEP * ROW;
 
@@ -138,8 +139,7 @@ class FloodItWorld extends World {
         }
         WorldScene scene = this.getEmptyScene();
 
-        scene.placeImageXY(background.movePinhole(-1 * (FloodItWorld.WIDTH / 2),
-                -1 * (FloodItWorld.HEIGHT / 2)), 0, 0);
+        scene.placeImageXY(background.movePinhole(-1 * (WIDTH / 2), -1 * (HEIGHT / 2)), 0, 0);
 
         return scene;
     }
