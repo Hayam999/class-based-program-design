@@ -3,6 +3,8 @@ import tester.*;
 import javalib.impworld.*;
 import java.awt.Color;
 import javalib.worldimages.*;
+import java.util.Arrays;
+import java.util.Random;
 
 // Represents a single square of the game area
 class Cell {
@@ -21,7 +23,7 @@ class Cell {
     static int WIDTH = 100;
     static int HEIGHT = 100;
 
-    Cell(int index, Posn pos) {
+    Cell(int index, Posn pos, Color color) {
         this.x = pos.x;
         this.y = pos.y;
         this.index = index;
@@ -29,8 +31,7 @@ class Cell {
         this.bottom = null;
         this.left = null;
         this.right = null;
-        // TODO define the color randomly
-        this.color = Color.RED;
+        this.color = color;
         this.flooded = false;
 
     }
@@ -51,14 +52,8 @@ class Cell {
     }
 
     private WorldImage drawTileSquare(int value) {
-        String strVal;
-        if (value == 0) {
-            strVal = " ";
-        } else {
-            strVal = Integer.toString(value);
-        }
-        return new OverlayImage(new TextImage(strVal, 30, Color.GREEN),
-                new RectangleImage(Cell.WIDTH, Cell.HEIGHT, OutlineMode.OUTLINE, Color.BLACK));
+
+        return new RectangleImage(Cell.WIDTH, Cell.HEIGHT, OutlineMode.SOLID, this.color);
 
     }
 }
@@ -75,15 +70,21 @@ class FloodItWorld extends World {
     static int STEP = 100;
     static int WIDTH = STEP * COL;
     static int HEIGHT = STEP * ROW;
+    Random rand = new Random();
 
     FloodItWorld() {
         this.board = new ArrayList<Cell>();
+        ArrayList<Color> colors = new ArrayList<Color>(Arrays.asList(Color.RED, Color.GREEN,
+                Color.CYAN, Color.LIGHT_GRAY, Color.BLUE, Color.BLACK, Color.MAGENTA, Color.ORANGE,
+                Color.PINK, Color.YELLOW));
 
         int i = 0;
+        int colorIndexBoundry = colors.size();
         for (int r = 0; r < FloodItWorld.ROW; r++) {
 
             for (int c = 0; c < FloodItWorld.COL; c++) {
-                this.board.add(new Cell(i, new Posn(c, r)));
+                int randColorIndex = rand.nextInt(colorIndexBoundry);
+                this.board.add(new Cell(i, new Posn(c, r), colors.get(randColorIndex)));
                 i++;
             }
         }
